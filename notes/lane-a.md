@@ -6,9 +6,17 @@ Only Lane A writes this file.
 
 - Moved `shadcn` to devDependencies (it's only needed at build time for its stylesheet). That cleared the 2 high and 1 medium findings it pulled in (diff, open, picomatch).
 
+- Shared UI state (teacher, memory switch, last plan/exam, reset counter) lives in one React context, `web/lib/app-state.tsx`. Teacher and memory switch are kept in localStorage (UI preferences only, no student data).
+- Memory off = the web makes no Cognee call for Ask and the build box (shows 0 lookups); for /plan, /students and /exams it passes `memory=false` so the backend returns generic/empty answers.
+- Every screen shows a "Mock data" badge whenever a response has `mock: true`, so mocks can't hide on the demo path.
+- Student page split into a server `page.tsx` with `<Suspense>` + client `components/student-view.tsx`: Next 16 refuses `useParams()` outside Suspense.
+
 ## Decision moments
 
 ## For lane B
+
+- **BLOCKS THE DEMO (M1), 2:24 PM.** Demo step: Ask Cubby "Which students will need help with fractions, and why?". Expected: names Maya, Leo, Sam with their multiplication/division scores. Got: "The context doesn't name any students…". Repro: load the 3 datasets (`memory_app.py load`), then `curl -X POST localhost:8000/ask -d '{"question":"Which students will need help with fractions, and why?"}'`. Cause: `/ask` recalls each dataset separately, so skill_map alone knows fractions→multiplication but no students, and student_tests alone has no fractions. Suggested fix: two steps — recall skill_map for the prerequisites of the topic, then recall student_tests + teacher_notes with "who is shaky or has a gap in <those skills>", then answer from both. Screenshot: docs/qa/ isn't mine; see Lane A M1 evidence below.
+- **BLOCKS THE DEMO (M1), 2:26 PM.** Related: `backend/main.py:91` returns `memory[0]` (always skill_map, alphabetical) as the answer. For "What has helped Leo with multiplication?" the top answer is "The context doesn't mention Leo", while teacher_notes said "Working with a partner has helped Leo; flash cards frustrated him". Fix: one final LLM step that writes the answer from all recalled results (or recall with `datasets=[all]` in one call), and set `dataset`/`source` to the one that contributed most. The UI already shows every source under "What each source said".
 
 - 2:20 PM: the team moved the freeze to **3:45**. PLAN.md now has M5 (3:30, student page real + approvals) and M6 (3:45, POST /exams real + Leo's new plan) above the freeze line. If your /goal prompt says 3:15, go by PLAN.md.
 
@@ -20,9 +28,9 @@ Only Lane A writes this file.
 
 From PLAN.md section 2. Tick each with its evidence.
 
-- [ ] M1 (2:55): indigo design tokens, top bar (teacher switch, memory switch with lookups, Reset), Ask Cubby box showing answer + source from POST /ask
+- [x] M1 (2:55): indigo design tokens, top bar (teacher switch, memory switch with lookups, Reset), Ask Cubby box showing answer + source from POST /ask. **Done 2:27.** Evidence: after a full backend restart, Ask showed real Cognee recall from skill_map, student_tests and teacher_notes, each with its dataset and file ("Leo does better working with a partner… Flash cards frustrated him"; "4/8 in fall to 2/8 in spring"). Memory off: 0 lookups, no Cognee call. Snyk web code + open source: 0 issues. Build and lint pass. Open on Lane B: the top answer is memory[0], and the fractions question names no students (reported under For lane B).
 - [ ] M2 (3:05): quick note box; student page shell with real notes (author, date)
-- [ ] M3 (3:15): My class: syllabus upload, unit rows with sources, generic advice when memory is off
+- [ ] M3 (3:15): My class: syllabus upload, unit rows with sources, generic advice when memory is off. UI built and clicked through against mocks at 2:23 (Unit 1 Noah, Unit 3 Maya/Leo/Sam with sources + Approve; memory off = generic advice, 0 lookups). Waiting on Lane B's real POST /plan.
 - [ ] M4 (stretch): How was this built? box
 - [ ] M5 (3:30): student page real: skills grid, strengths, what's helped, Try this next with Approve
 - [ ] M6 (3:45): Did it help? screen with Leo's new plan

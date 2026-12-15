@@ -3,8 +3,11 @@
 import { useEffect, useState } from "react";
 
 import { AskCubby } from "@/components/ask-cubby";
+import { BuildAsk } from "@/components/build-ask";
+import { ExamCheck } from "@/components/exam-check";
 import { ClassList } from "@/components/class-list";
 import { MockBadge } from "@/components/memory-ui";
+import { PlanSection } from "@/components/plan-section";
 import { QuickNote } from "@/components/quick-note";
 import { api } from "@/lib/api";
 import { teacherName, useAppState } from "@/lib/app-state";
@@ -40,9 +43,12 @@ export default function MyClass() {
           Every past test and teacher note, carried forward, so nobody starts from zero.
         </p>
       </header>
+      <PlanSection />
       <AskCubby />
       <QuickNote students={students} />
       <ClassList students={students} />
+      <ExamCheck />
+      <BuildAsk />
     </div>
   );
 }
