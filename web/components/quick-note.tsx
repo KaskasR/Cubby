@@ -49,7 +49,8 @@ export function QuickNote({ students }: { students: StudentRef[] }) {
           id="note-student"
           value={studentId}
           onChange={(e) => setStudentId(e.target.value)}
-          className="h-11 rounded-lg border border-input bg-background px-3 text-sm"
+          className="h-11 min-w-28 cursor-pointer appearance-none rounded-lg border border-input bg-background bg-[length:16px] bg-[position:right_0.85rem_center] bg-no-repeat pl-4 pr-10 text-sm"
+          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}
         >
           {options.map((s) => (
             <option key={s.id} value={s.id}>{s.name}</option>

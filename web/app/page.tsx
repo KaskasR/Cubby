@@ -5,6 +5,7 @@ import { Lightbulb } from "lucide-react";
 
 import { AskCubby } from "@/components/ask-cubby";
 import { BuildAsk } from "@/components/build-ask";
+import { ClassInsights } from "@/components/class-insights";
 import { ClassList } from "@/components/class-list";
 import { ExamCheck } from "@/components/exam-check";
 import { MockBadge } from "@/components/memory-ui";
@@ -71,6 +72,7 @@ export default function MyClass() {
       </div>
 
       <AskCubby />
+      <ClassInsights students={students} />
       <PlanSection />
       <div className="grid gap-6 lg:grid-cols-2">
         <QuickNote students={students} />
