@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from cognee_setup import cognee, dataset_name_for, source_files
+from mock_api import router as mock_router
 
 logger = logging.getLogger("cubby")
 
@@ -25,6 +26,9 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
+
+# MOCK routes for the rest of the contract (PLAN.md section 4). Lane B replaces them one by one.
+app.include_router(mock_router)
 
 
 class AskRequest(BaseModel):
@@ -56,6 +60,7 @@ def health() -> dict:
         "status": "ok",
         "llm_key_configured": bool(os.getenv("LLM_API_KEY")),
         "datasets": sorted(_known_sources()),
+        "mock": False,
     }
 
 

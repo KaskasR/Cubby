@@ -5,15 +5,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { api } from "@/lib/api";
+import type { AskResponse } from "@/lib/contract";
 
-// Not a secret: where the backend runs. Override with NEXT_PUBLIC_BACKEND_URL.
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
-
-type MemorySource = { dataset: string; source: string; text: string };
-type AskResponse = { answer: string; dataset: string; source: string; memory: MemorySource[] };
 
 export default function Home() {
-  const [question, setQuestion] = useState("What caused the incident and which ticket is related?");
+  const [question, setQuestion] = useState("Which students will need help with fractions, and why?");
   const [result, setResult] = useState<AskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -24,14 +21,7 @@ export default function Home() {
     setError(null);
     setResult(null);
     try {
-      const res = await fetch(`${BACKEND_URL}/ask`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
-      });
-      const body = await res.json();
-      if (!res.ok) throw new Error(body.detail ?? `Backend returned ${res.status}`);
-      setResult(body as AskResponse);
+      setResult(await api.ask(question));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not reach the backend.");
     } finally {
