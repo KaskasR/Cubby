@@ -4,6 +4,8 @@ Only Lane A writes this file.
 
 ## Decisions
 
+- Source viewer (3:25): every source chip opens the original sample file in a dialog, scrolled to and highlighting the cited test/note. Served by a read-only Next route `web/app/api/source/route.ts` with a fixed whitelist (student_tests, teacher_notes, skill_map, syllabus, exam, build_history → data/checkpoint_*.md); anything else returns 404, so no path from the browser reaches other files. It shows the file, not an answer: answers still come only from Cognee. teaching_results (approvals) has no file, so it says so.
+
 - Moved `shadcn` to devDependencies (it's only needed at build time for its stylesheet). That cleared the 2 high and 1 medium findings it pulled in (diff, open, picomatch).
 
 - Shared UI state (teacher, memory switch, last plan/exam, reset counter) lives in one React context, `web/lib/app-state.tsx`. Teacher and memory switch are kept in localStorage (UI preferences only, no student data).

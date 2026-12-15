@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GitCommitHorizontal } from "lucide-react";
 
 import { AnswerText, ErrorBox, MockBadge, SourceList, Working } from "@/components/memory-ui";
@@ -17,6 +17,17 @@ export function BuildAsk() {
   const [result, setResult] = useState<BuildAskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  // The "How it was built" menu link jumps here; open the box when it does.
+  useEffect(() => {
+    const openIfTargeted = () => {
+      if (window.location.hash === "#build-title" && detailsRef.current) detailsRef.current.open = true;
+    };
+    openIfTargeted();
+    window.addEventListener("hashchange", openIfTargeted);
+    return () => window.removeEventListener("hashchange", openIfTargeted);
+  }, []);
 
   async function ask(e?: React.FormEvent) {
     e?.preventDefault();
@@ -42,7 +53,7 @@ export function BuildAsk() {
   }
 
   return (
-    <details className="surface group p-6">
+    <details ref={detailsRef} className="surface group p-6">
       <summary id="build-title" className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-2 text-[17px] font-semibold">
         <GitCommitHorizontal className="size-4 text-primary" aria-hidden />
         How was Cubby built?
