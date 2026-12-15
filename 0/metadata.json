@@ -1,0 +1,81 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9XXATFTPPCAQSGJBT65XP1N",
+  "session_id": "3e97f8b1-e299-4aae-b17a-8f02eeed7519",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T22:31:56.297106Z",
+  "branch": "lane-c",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "notes/lane-c.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "2e5ba33482bd",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 26,
+    "cache_creation_tokens": 14200,
+    "cache_read_tokens": 1432445,
+    "output_tokens": 5689,
+    "api_call_count": 13
+  },
+  "session_token_usage": {
+    "input_tokens": 54,
+    "cache_creation_tokens": 77584,
+    "cache_read_tokens": 2540810,
+    "output_tokens": 12610,
+    "api_call_count": 26
+  },
+  "redaction": {
+    "replacements": 11,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 2,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01QNbfohim2ADrxmGDaximkq",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "2e5ba33482bd",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 42,
+        "end": 43,
+        "entry_ids": [
+          "3299d17b-c0c2-4362-bc8a-769a495a8606"
+        ],
+        "tool_use_id": "toolu_01QNbfohim2ADrxmGDaximkq"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01QNbfohim2ADrxmGDaximkq"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: loop",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 1
+  }
+}
