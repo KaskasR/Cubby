@@ -1,0 +1,7 @@
+theres alot of bugs, alot of the different tabs dont really work, theres alot of text that is funky with the borders, example the photo: 
+
+also the can you make it so that hover over the cue has a cleaner look and is faster. 
+
+also can you make it so that i can clikc on the files that it references and actually see them and see what htey hoold
+
+for exmaple i can clikc on the math test and actually see the test
