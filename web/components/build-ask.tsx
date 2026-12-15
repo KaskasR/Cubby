@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { GitCommitHorizontal } from "lucide-react";
 
-import { ErrorBox, MockBadge, SourceList, Working } from "@/components/memory-ui";
+import { AnswerText, ErrorBox, MockBadge, SourceList, Working } from "@/components/memory-ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
@@ -13,7 +13,7 @@ import type { BuildAskResponse } from "@/lib/contract";
 /** Answers questions about how Cubby was built, from the build_history dataset (an Entire checkpoint). */
 export function BuildAsk() {
   const { memory, setLookups } = useAppState();
-  const [question, setQuestion] = useState("Why does Cubby check earlier skills before a new unit?");
+  const [question, setQuestion] = useState("What decision did the team make while building Cubby, and why?");
   const [result, setResult] = useState<BuildAskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -60,8 +60,8 @@ export function BuildAsk() {
         {error && <ErrorBox message={error} onRetry={() => ask()} />}
         {result && (
           <div className="animate-rise space-y-2">
-            <p className="max-w-[68ch] text-[15px] leading-relaxed">{result.answer}</p>
-            <SourceList sources={result.sources} />
+            <AnswerText text={result.answer} className="max-w-[68ch] text-[15px] leading-relaxed" />
+            <SourceList sources={result.sources.filter((s, i, all) => all.findIndex((o) => o.dataset === s.dataset) === i)} />
           </div>
         )}
       </div>
