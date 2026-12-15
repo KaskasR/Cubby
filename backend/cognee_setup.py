@@ -5,6 +5,7 @@ Import this module before using cognee. It:
 - keeps Cognee's memory on disk inside the repo (.cognee_system/, .data_storage/),
   which is what lets memory survive a restart. Both folders are gitignored.
 """
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -13,6 +14,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 
 load_dotenv(REPO_ROOT / ".env")
+
+# Ontology grounding: data/skill_ontology.owl describes every math skill and which skills it builds on (same facts
+# as data/skill_map.md). Cognee matches what it extracts, and the words in each question, against it.
+os.environ.setdefault("ONTOLOGY_FILE_PATH", str(DATA_DIR / "skill_ontology.owl"))
 
 import cognee  # noqa: E402  (must come after .env is loaded)
 
