@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-import { ErrorBox, SourceChip, Working } from "@/components/memory-ui";
+import { AnswerText, ErrorBox, SourceChip, Working } from "@/components/memory-ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
@@ -83,7 +83,7 @@ export function AskCubby() {
 
       {result && (
         <div className="animate-rise space-y-3 border-t pt-4">
-          <p className="max-w-[68ch] text-[15px] leading-relaxed text-foreground">{result.answer}</p>
+          <AnswerText text={result.answer} className="max-w-[68ch] text-[15px] leading-relaxed text-foreground" />
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">From memory:</span>
             {[...new Map(result.memory.map((m) => [m.dataset, m])).values()].map((m) => (
