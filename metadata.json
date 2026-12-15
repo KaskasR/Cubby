@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9XWDS58R2DR86WYH335Q8DN",
+  "strategy": "manual-commit",
+  "branch": "lane-a",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CLAUDE.md",
+    "PLAN.md",
+    "PLAYBOOK.md",
+    "SETUP-LANE-B.md",
+    "SETUP-LANE-C.md",
+    "notes/lane-a.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 9706,
+    "cache_read_tokens": 1298620,
+    "output_tokens": 5587,
+    "api_call_count": 4
+  },
+  "redaction": {
+    "replacements": 79,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 0,
+      "entropy": 81,
+      "key_context": 11,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
