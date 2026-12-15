@@ -194,3 +194,11 @@ Approve 404: fixed. /exams mock: fixed. /ask names no students: fixed (3 of 3 ru
 - **Lane B:** loading data is a separate manual step (`memory_app.py load`, about 100 s). Confirm the demo machine has memory loaded before judges arrive.
 - **Snyk:** 17 Python findings via cognee (2 critical, 5 high); my repo-wide code and web scans are clean.
 - **Walter:** RULES.md freeze line still says 3:15.
+
+## Pass 11 (2026-12-15 3:41 PM, main @ 6cbb46d; freeze 3:45)
+
+Only change since pass 10: Lane B notes about Cognee's MCP server (907c140); no product code changed, so the live results from pass 10 still stand (I did not re-run them). Snyk code 0, web 0, Python 17 (2 critical, 5 high, 9 medium, 1 low), same as before.
+
+- Blocker (Lane B): Lane B commits (907c140, d5dc59e, 6cbb46d and earlier) still have no Entire-Checkpoint trailer.
+- Minor (Lane B): empty-memory message still says "Memory lookup failed" (not re-checked; no code change).
+- Walter: RULES.md freeze line still says 3:15.
