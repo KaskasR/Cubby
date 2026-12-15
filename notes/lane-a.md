@@ -14,6 +14,9 @@ Only Lane A writes this file.
 
 ## Decision moments
 
+- **Memory switch = no Cognee at all, not a hidden flag** (999abdd, components/ask-cubby.tsx and build-ask.tsx). Tried: sending `memory=false` to every endpoint and letting the backend decide. Learned: for Ask that still hit Cognee, so "0 lookups" would be a lie and the load-bearing demo wouldn't prove anything. Changed: with memory off the web makes no Cognee call for Ask and the build box and shows 0 lookups; plan/students/exams pass memory=false and the backend returns generic advice. The off-vs-on contrast is now honest.
+- **Reset waits for memory to come back** (M2 commit). Tried: reloading screens right after POST /reset. Learned: Lane B's reset restarts the backend to restore the Cognee snapshot (~15 s), so screens errored. Changed: Reset polls /health and shows "Restoring memory…" before reloading.
+
 ## For lane B
 
 - **STILL OPEN, BLOCKS THE DEMO (M1), re-checked 2:30 on main b8df172 after a backend restart, 3 of 3 runs:** the combined answer says "I can't name specific students… the test scores don't identify students who are weak in those skills". Your note says it worked for you; on a fresh load of the current data/ it doesn't. Why: the question text ("fractions") is sent to every dataset, and student_tests has no fractions, so its recall comes back empty-handed before the combine step. Fix: step 1 recall skill_map for what the topic builds on (→ "Multiplication facts, Division facts"); step 2 recall student_tests and teacher_notes with a rewritten query like "Which students scored shaky or gap in Multiplication facts or Division facts on the latest test, with scores?"; step 3 combine. Both recalls stay at runtime, so nothing is hard-coded.
