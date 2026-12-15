@@ -1,0 +1,5 @@
+This is a hackathon repo with Entire enabled. Read README.md and the files in data/. Write a tiny script that prints the incident note's title, run it, commit it with a plain-English message and push. Then run entire checkpoint list, and give me the new checkpoint's ID plus a 3-line summary of entire checkpoint explain <id>. Also give me the link where a teammate can open it on Entire.
+
+---
+
+There's no starter repo, so the note doesn't exist yet. Make it up: you have my go-ahead. First commit the Entire setup files (.entire/ and .claude/settings.json) on their own. Then create data/ with two tiny made-up sample files: incident_note.md (a short incident with a title on its first line) and support_ticket.md (a customer ticket related to that incident). Sample data only, nothing real. Then carry on with the original task: write the script, run it, commit, push, and give me the checkpoint ID, the 3-line summary and the Entire link.
