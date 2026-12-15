@@ -80,8 +80,13 @@ Entire pushes checkpoints with the code, and checkpoints include our prompts and
 - **Close the loop.** When a builder says something is fixed, re-check it, then mark the bug resolved or reopen it.
 
 ## Git: you handle all of it. We never run git.
-- Work on `main`. Commit after every step that works, with a plain-English message. Small commits mean more, clearer checkpoints.
-- Before every push, pull the latest `main`, merge it in, build and run the checks, then push.
+- **Entire never accepts a direct push to `main`** (it always protects a GitHub mirror's default branch). So each lane works on its own branch and merges it into `main` through GitHub:
+  - Your branch is `lane-a`, `lane-b` or `lane-c`. Create it from the latest `origin/main` the first time (`git switch -c lane-b origin/main`), then keep using it all day.
+  - Commit after every step that works, with a plain-English message. Small commits mean more, clearer checkpoints.
+  - **Sync** = `git fetch origin`, `git merge origin/main` into your branch, build and run the checks, `git push origin <your-branch>`, then merge your branch into `main` on GitHub: `gh api repos/KaskasR/Cubby/merges -f base=main -f head=<your-branch>`, then `git fetch origin` again. A 201 means merged, 204 means nothing new, 409 means a conflict: fetch, merge `origin/main` again, push and retry.
+  - Only ever merge with a normal merge commit. Never squash or rebase into `main`: that changes commit IDs and breaks the link between commits and their Entire checkpoints.
+  - If `origin/main` hasn't caught up right after a merge, Entire's mirror is still syncing from GitHub. Wait a minute and fetch again.
+- "Push" anywhere in our prompts means this sync: your branch pushed and merged into `main`.
 - When you resolve a merge conflict, never throw away another lane's work. Keep their changes in their files and adapt yours. Log anything notable in your notes.
 - Push at least every ~30 minutes while things work. Never push a broken build. Never force-push, rewrite history or delete Entire's refs.
 - Never commit secrets, `.env`, `.venv/`, `node_modules/` or Cognee's local storage folders. Keep them in `.gitignore`.
