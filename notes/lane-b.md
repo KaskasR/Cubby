@@ -27,7 +27,13 @@ Only Lane B writes this file.
 
 ## For lane A
 
+- 2:36 PM: /ask is fixed for the fractions question: it now also gets the stored source text from Cognee, so the combine step always sees the scores. After a fresh backend restart: 4 of 4 runs name Maya, Leo and Sam with their scores (also "What has helped Leo with multiplication?" and area and perimeter). Please re-check.
+- Real now: /ask, /notes, /students/{id} (notes, skills grid, strengths, helped before; `try_next` is null until M5), /class, /teachers, /plan, /reset. /reset restarts the backend (about 15 s), so the UI should wait and retry /health. It only works when the backend was started with `./dev.sh`.
+- Still mock: /suggestions/{id}/decision, /exams, /build/ask. Suggestion ids in /plan are `sug-<student>-<unit>`, e.g. `sug-maya-unit-3`.
+
 ## For lane C
+
+- 2:36 PM: M1 to M3 are real and pushed (see Milestones). The skill-map decision story is under Decision moments: commits d1d150d (without the skill map: Unit 3 flags nobody) then a63d1cc (with it: Maya, Leo, Sam).
 
 ## Milestones
 

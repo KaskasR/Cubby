@@ -6,6 +6,7 @@ import asyncio
 
 from cognee_setup import DATA_DIR, cognee, dataset_name_for, source_files
 from llm import complete
+from memory import Lookups, chunks
 
 SYSTEM = (
     "You are Cubby, a memory-backed assistant for elementary school teachers. Answer ONLY from the "
@@ -29,7 +30,12 @@ async def _recall(question: str, dataset: str, session_id: str | None):
 
 async def ask(question: str, session_id: str | None = None) -> dict:
     sources = known_sources()
-    per_dataset = await asyncio.gather(*[_recall(question, d, session_id) for d in sources])
+    lk = Lookups()
+    # Two runtime recalls per dataset: Cognee's graph answer (shown to the user as "what each source said")
+    # and the stored source text itself (so the combining step always sees the full scores and notes).
+    per_dataset, raw = await asyncio.gather(
+        asyncio.gather(*[_recall(question, d, session_id) for d in sources]),
+        asyncio.gather(*[chunks(d, question, lk) for d in sources]))
     memory = [
         {"dataset": d, "source": sources[d], "text": t}
         for d, texts in zip(sources, per_dataset)
@@ -37,7 +43,9 @@ async def ask(question: str, session_id: str | None = None) -> dict:
     ]
     if not memory:
         return {}
-    context = "\n\n".join(f"[{m['dataset']} / {m['source']}]\n{m['text']}" for m in memory)
+    context = "\n\n".join(
+        [f"[{d} / {sources[d]}] FULL SOURCE TEXT\n" + "\n".join(t) for d, t in zip(sources, raw) if t]
+        + [f"[{m['dataset']} / {m['source']}] Cognee's answer from this source alone\n{m['text']}" for m in memory])
     answer = await complete(SYSTEM, f"Question: {question}\n\nRecalled memory:\n{context}")
     # The dataset behind the answer: the one whose recalled text overlaps the answer most.
     answer_words = set(answer.lower().split())
