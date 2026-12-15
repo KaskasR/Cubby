@@ -170,3 +170,8 @@ async def student_page(student_id: str) -> dict | None:
         "skills": skills, "strengths": strengths, "helped_before": helped,
         "notes": notes, "lookups": lk.count,
     }
+
+
+async def remember_syllabus(filename: str, text: str) -> None:
+    """Keep an uploaded syllabus in its own dataset, one per source."""
+    await cognee.remember(f"Source: {filename}\n\n{text}", dataset_name="syllabus")
