@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9XVW43VXX0RG7ND897D5STY",
+  "strategy": "manual-commit",
+  "branch": "lane-a",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "IDEA.md",
+    "SPEC.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 42020,
+    "cache_read_tokens": 3677264,
+    "output_tokens": 20580,
+    "api_call_count": 15
+  },
+  "redaction": {
+    "replacements": 71,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 0,
+      "entropy": 75,
+      "key_context": 9,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
