@@ -163,18 +163,21 @@ def memory_off_units(syllabus_text: str) -> list[dict]:
 
 
 def try_next(student_id: str, saved: list[dict]) -> dict | None:
-    """The suggestion to show on a student's page: their latest approved one (saved in Cognee, so it survives a
-    restart), otherwise the latest proposed one from the most recent plan."""
-    approved = [r for r in saved if r["kind"] == "DECISION" and r["student_id"] == student_id and r["status"] == "approved"]
-    rejected = {r["suggestion_id"] for r in saved if r["kind"] == "DECISION" and r["status"] == "rejected"}
+    """The suggestion to show on a student's page. Their latest approved one comes from Cognee (so it survives a
+    restart), unless a newer proposal replaces it (for example after an exam where the score didn't improve)."""
+    decisions = [r for r in saved if r["kind"] == "DECISION" and r["student_id"] == student_id]
+    rejected = {r["suggestion_id"] for r in decisions if r["status"] == "rejected"}
+    approved = [r for r in decisions if r["status"] == "approved"]
+    open_ones = [x for x in SUGGESTIONS.values() if x["student_id"] == student_id and x["status"] == "proposed"
+                 and x["id"] not in rejected]
+    replacing = [x for x in open_ones if x.get("replaces")]
+    if replacing:
+        return max(replacing, key=lambda x: x["created_at"])
     if approved:
         r = approved[-1]
         return {"id": r["suggestion_id"], "student_id": student_id, "text": r["text"], "why": r["why"],
                 "sources": r.get("sources", []), "status": "approved", "agent": r.get("agent", "coach"),
                 "replaces": r.get("replaces"), "created_at": r.get("created_at", r["at"])}
-    open_ones = [x for x in SUGGESTIONS.values() if x["student_id"] == student_id and x["status"] == "proposed"
-                 and x["id"] not in rejected]
     if not open_ones:
         return None
-    open_ones.sort(key=lambda x: (x["id"].endswith("unit-3"), x["created_at"]), reverse=True)
-    return open_ones[0]
+    return max(open_ones, key=lambda x: (x["id"].endswith("unit-3"), x["created_at"]))
