@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { CalendarRange, Upload } from "lucide-react";
 
-import { ErrorBox, LevelBadge, MockBadge, SourceList, Working } from "@/components/memory-ui";
+import { AgentTag, ErrorBox, LevelBadge, MockBadge, SourceList, Working } from "@/components/memory-ui";
 import { SuggestionCard } from "@/components/suggestion-card";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -60,6 +60,7 @@ export function PlanSection() {
         <div className="flex flex-wrap items-center gap-2">
           <CalendarRange className="size-4 text-primary" aria-hidden />
           <h2 id="plan-title" className="text-base font-semibold">Plan the year from your syllabus</h2>
+          {plan && <AgentTag agent={plan.agent} />}
           <MockBadge mock={plan?.mock} />
         </div>
         <p className="max-w-[68ch] text-sm text-muted-foreground">
@@ -93,7 +94,7 @@ export function PlanSection() {
             </Button>
           )}
         </div>
-        {loading && <Working label={memory ? "Checking every unit against past tests, notes and the skill map…" : "Reading the syllabus…"} />}
+        {loading && <Working label={memory ? "Planner is checking every unit against past tests, notes and the skill map…" : "Reading the syllabus…"} />}
         {error && <ErrorBox message={error} onRetry={() => run()} />}
       </div>
 

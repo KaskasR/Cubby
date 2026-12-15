@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 
-import { SourceList } from "@/components/memory-ui";
+import { AgentTag, SourceList } from "@/components/memory-ui";
 import { Button } from "@/components/ui/button";
 import type { Suggestion } from "@/lib/contract";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,10 @@ export function SuggestionCard({
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-[15px] font-medium">{s.text}</p>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <p className="text-[15px] font-medium">{s.text}</p>
+        <AgentTag agent={s.agent} />
+      </div>
       <p className="text-sm text-muted-foreground">{s.why}</p>
       <SourceList sources={s.sources} label="Because of" />
       {s.status === "proposed" ? (
