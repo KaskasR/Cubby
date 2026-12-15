@@ -148,9 +148,13 @@ async def class_roster(memory_on: bool = Query(True, alias="memory")) -> dict:
 @app.post("/plan")
 async def plan(file: UploadFile = File(...), memory_on: bool = Form(True, alias="memory")) -> dict:
     text = (await file.read(200_000)).decode("utf-8", errors="replace")
-    lk = memory.Lookups()
+    name = (file.filename or "syllabus.md")[:100]
     try:
-        units = await plan_service.build_units(text, lk)
+        if not memory_on:  # memory off: no Cognee calls at all
+            return {"units": plan_service.memory_off_units(text), "generic_advice": await plan_service.generic_advice(text),
+                    "memory": {"enabled": False, "lookups": 0}, "agent": "planner", "mock": False}
+        lk = memory.Lookups()
+        units = await plan_service.build_units(text, name, lk)
     except Exception:
         logger.exception("Planning failed")
         raise HTTPException(status_code=502, detail="We couldn't build the plan. Please try again.")
