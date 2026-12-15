@@ -1,0 +1,10 @@
+Now set up my two teammates. My name is kasra.
+
+* Lane B: Andrew, GitHub username andrewwang1003, Mac.
+* Lane C: walter, GitHub username huadehub, Mac.
+
+1. 
+2. Make sure both are invited as collaborators with write access. If they aren't, invite them with the GitHub CLI.
+3. Make SETUP-LANE-B.md and SETUP-LANE-C.md from the SETUP-TEAMMATE.md template, following its top comment. Use the builder /goal prompt from PLAYBOOK.md prompt 4 for Lane B, and the quality & demo /loop prompt for Lane C. Our idea isn't decided yet, so for the product line write "see SPEC.md once it's written". Never put a secret value in them.
+
+	•		4.	Commit and push them, then show me the full text of each guide so I can send them, and tell me which secret values to send each teammate privately (not in any Claude chat).
