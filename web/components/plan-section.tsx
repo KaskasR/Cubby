@@ -6,6 +6,7 @@ import { CalendarRange, Upload } from "lucide-react";
 
 import { AgentTag, ErrorBox, LevelBadge, MockBadge, SourceList, Working } from "@/components/memory-ui";
 import { SuggestionCard } from "@/components/suggestion-card";
+import { WhyPath } from "@/components/why-path";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
@@ -165,6 +166,12 @@ function UnitRow({
               <div className="space-y-3">
                 <p className="text-sm">{n.reason}</p>
                 <SourceList sources={n.sources} />
+                <WhyPath
+                  unitName={unit.name}
+                  student={n.student.name}
+                  skills={n.skills}
+                  sources={[...n.sources, ...(n.suggestion?.sources ?? [])]}
+                />
                 {n.suggestion && (
                   <div className="rounded-lg border bg-background p-4">
                     <SuggestionCard s={n.suggestion} deciding={deciding} onDecide={onDecide} />
