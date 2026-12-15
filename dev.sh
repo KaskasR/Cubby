@@ -19,7 +19,19 @@ fi
 
 trap 'kill 0' EXIT INT TERM
 
-.venv/bin/uvicorn main:app --app-dir backend --port 8000 &
+# The backend restarts itself when the app's Reset button asks (POST /reset): it stops, the saved
+# pre-demo memory is restored, and it starts again.
+(
+  while true; do
+    .venv/bin/uvicorn main:app --app-dir backend --port 8000 || true
+    if [ -f .reset-requested ]; then
+      rm -f .reset-requested
+      .venv/bin/python backend/snapshot.py restore
+    else
+      break
+    fi
+  done
+) &
 (cd web && npm run dev -- --port 3000) &
 
 echo "Backend: http://localhost:8000/health   Web: http://localhost:3000"
