@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from cognee_setup import cognee, dataset_name_for, source_files
+from ask_service import ask as ask_question, known_sources
 from mock_api import router as mock_router
 
 logger = logging.getLogger("cubby")
@@ -50,8 +50,7 @@ class AskResponse(BaseModel):
 
 
 def _known_sources() -> dict[str, str]:
-    """dataset name -> source file name, for every sample file in data/."""
-    return {dataset_name_for(p): p.name for p in source_files()}
+    return known_sources()
 
 
 @app.get("/health")
@@ -69,24 +68,11 @@ async def ask(req: AskRequest) -> AskResponse:
     if not os.getenv("LLM_API_KEY"):
         raise HTTPException(status_code=503, detail="No LLM key configured. Add LLM_API_KEY to .env and restart.")
 
-    sources = _known_sources()
     try:
-        results = await cognee.recall(req.question, datasets=list(sources), session_id=req.session_id)
+        result = await ask_question(req.question, req.session_id)
     except Exception:
-        logger.exception("Cognee recall failed")
-        raise HTTPException(status_code=502, detail="Memory lookup failed. Check the backend logs.")
-
-    memory = [
-        MemorySource(
-            dataset=r.dataset_name or "unknown",
-            source=sources.get(r.dataset_name or "", "unknown"),
-            text=r.text,
-        )
-        for r in results
-        if getattr(r, "text", None)
-    ]
-    if not memory:
+        logger.exception("Memory lookup failed")
+        raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
+    if not result:
         raise HTTPException(status_code=404, detail="Nothing in memory answers that yet. Load the sample data first.")
-
-    main = memory[0]
-    return AskResponse(answer=main.text, dataset=main.dataset, source=main.source, memory=memory)
+    return AskResponse(**result)
