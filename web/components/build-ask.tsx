@@ -43,7 +43,7 @@ export function BuildAsk() {
 
   return (
     <details className="surface group p-6">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-semibold">
+      <summary id="build-title" className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-2 text-[17px] font-semibold">
         <GitCommitHorizontal className="size-4 text-primary" aria-hidden />
         How was Cubby built?
         <span className="text-sm font-normal text-muted-foreground">Ask about a decision we made</span>

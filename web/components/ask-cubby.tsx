@@ -55,24 +55,26 @@ export function AskCubby() {
   }
 
   return (
-    <section className="surface space-y-4 p-6" aria-labelledby="ask-title">
+    <section className="surface overflow-hidden" aria-labelledby="ask-title">
+      <div className="ask-glow space-y-3 p-5">
       <div className="flex items-center gap-2">
-        <Sparkles className="size-4 text-primary" aria-hidden />
-        <h2 id="ask-title" className="text-base font-semibold">Ask Cubby about your class</h2>
+        <Sparkles className="size-5 text-blue" aria-hidden />
+        <h2 id="ask-title" className="text-[17px] font-medium text-foreground/80">What would you like to know about your class?</h2>
       </div>
       <form onSubmit={ask} className="flex flex-col gap-2 sm:flex-row">
         <Input
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           aria-label="Your question"
-          className="h-11 flex-1 bg-background"
+          className="h-12 flex-1 rounded-xl border-white bg-card text-[15px] shadow-[var(--shadow-card)]"
         />
-        <Button type="submit" className="group h-11 px-5" disabled={loading || !question.trim()}>
+        <Button type="submit" className="group h-12 rounded-xl px-6" disabled={loading || !question.trim()}>
           {loading ? "Recalling…" : "Ask"}
           {!loading && <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden />}
         </Button>
       </form>
-
+      </div>
+      <div className="space-y-3 px-6 pb-6 empty:hidden">
       {!memory && (
         <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
           Memory is off, so Cubby can&apos;t look anything up about your students.
@@ -82,7 +84,7 @@ export function AskCubby() {
       {error && <ErrorBox message={error} onRetry={() => ask()} />}
 
       {result && (
-        <div className="animate-rise space-y-3 border-t pt-4">
+        <div className="animate-rise space-y-3 pt-4">
           <AnswerText text={result.answer} className="max-w-[68ch] text-[15px] leading-relaxed text-foreground" />
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">From memory:</span>
@@ -109,6 +111,7 @@ export function AskCubby() {
           )}
         </div>
       )}
+      </div>
     </section>
   );
 }

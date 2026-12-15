@@ -14,6 +14,8 @@ Only Lane A writes this file.
 
 ## Decision moments
 
+- **Redesign at 3:06 PM (team asked: "tacky, boring", wanted a dashboard look, the Cubby logo, and a better per-student view).** Saved the old UI as git tag `ui-v1-before-redesign` first. Changed: soft-grey dashboard with big numbers, black pill nav, hatched bar charts, frosted Ask bar, gradient insight card, the Cubby logo as SVG; the student skills table became a "Skills across the years" chart per skill, plus a Child overview (gaps, strongest, biggest change) and "How <name> learns" cues read from teacher notes (each cue shows its source note on hover). Learned: Next 16's `usePathname` needs a Suspense boundary, and wrapping the whole top bar in one broke the teacher switch's hydration, so only the nav pills sit in Suspense. Learned: keyword cues can misread notes ("checks answers" tagged Maya as rushing), so patterns were tightened and checked on Maya, Leo and Sam.
+
 - **Memory switch = no Cognee at all, not a hidden flag** (999abdd, components/ask-cubby.tsx and build-ask.tsx). Tried: sending `memory=false` to every endpoint and letting the backend decide. Learned: for Ask that still hit Cognee, so "0 lookups" would be a lie and the load-bearing demo wouldn't prove anything. Changed: with memory off the web makes no Cognee call for Ask and the build box and shows 0 lookups; plan/students/exams pass memory=false and the backend returns generic advice. The off-vs-on contrast is now honest.
 - **Reset waits for memory to come back** (M2 commit). Tried: reloading screens right after POST /reset. Learned: Lane B's reset restarts the backend to restore the Cognee snapshot (~15 s), so screens errored. Changed: Reset polls /health and shows "Restoring memory…" before reloading.
 

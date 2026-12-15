@@ -5,12 +5,13 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, Lightbulb, MessageSquareText, Sparkles, Star } from "lucide-react";
 
-import { ErrorBox, LevelBadge, MockBadge, SourceList, Working } from "@/components/memory-ui";
+import { ErrorBox, MockBadge, SourceList, Working } from "@/components/memory-ui";
+import { SkillJourney } from "@/components/skill-journey";
+import { StudentOverview } from "@/components/student-overview";
 import { SuggestionCard } from "@/components/suggestion-card";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
 import type { StudentPage, Suggestion } from "@/lib/contract";
-import { cn } from "@/lib/utils";
 
 export function StudentView() {
   const { id } = useParams<{ id: string }>();
@@ -60,7 +61,7 @@ export function StudentView() {
       <header className="animate-rise flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
           <p className="eyebrow">Student</p>
-          <h1 className="text-[34px] font-semibold leading-tight">{name}</h1>
+          <h1 className="display text-[56px] leading-[0.95] sm:text-[72px]">{name}</h1>
         </div>
         <MockBadge mock={data?.mock} />
       </header>
@@ -72,50 +73,21 @@ export function StudentView() {
         <p className="surface p-6 text-muted-foreground">Memory is off, so Cubby knows nothing about {name}.</p>
       )}
 
+      {data && memory && <StudentOverview data={data} />}
+
       {data && memory && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0 space-y-6">
-            {/* Skills over time */}
-            <section className="surface overflow-hidden" aria-labelledby="skills-title">
-              <div className="p-6 pb-3">
-                <h2 id="skills-title" className="text-base font-semibold">Skills over time</h2>
+            {/* Skills across the years */}
+            <section className="surface space-y-4 p-6" aria-labelledby="skills-title">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="skills-title" className="text-[17px] font-semibold">Skills across the years</h2>
+                <p className="text-xs text-muted-foreground">Hatched = earlier tests · solid = latest</p>
               </div>
               {data.skills.length === 0 ? (
-                <p className="px-6 pb-6 text-sm text-muted-foreground">Nothing remembered about {name}&apos;s tests yet.</p>
+                <p className="text-sm text-muted-foreground">Nothing remembered about {name}&apos;s tests yet.</p>
               ) : (
-                <div className="overflow-x-auto px-6 pb-6">
-                  <table className="w-full min-w-[32rem] border-separate border-spacing-0 text-sm">
-                    <thead>
-                      <tr>
-                        <th scope="col" className="py-2 pr-4 text-left font-medium text-muted-foreground">Skill</th>
-                        {data.tests.map((t) => (
-                          <th key={t.id} scope="col" className="px-2 py-2 text-left font-medium text-muted-foreground">
-                            {t.label}
-                            <span className="block text-xs font-normal">{t.date}</span>
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.skills.map((row) => (
-                        <tr key={row.skill.id}>
-                          <th scope="row" className="border-t py-2.5 pr-4 text-left font-medium">{row.skill.name}</th>
-                          {data.tests.map((t) => {
-                            const cell = row.cells.find((c) => c.test_id === t.id);
-                            return (
-                              <td key={t.id} className={cn("border-t px-2 py-2.5", row.first_gap_test_id === t.id && "relative")}>
-                                <LevelBadge level={cell?.level ?? "not_tested"} score={cell?.score} />
-                                {row.first_gap_test_id === t.id && (
-                                  <span className="mt-1 block text-[11px] text-muted-foreground">First slipped here</span>
-                                )}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <SkillJourney data={data} />
               )}
             </section>
 
