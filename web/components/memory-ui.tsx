@@ -1,9 +1,9 @@
 "use client";
 
-import { AlertCircle, BookOpen, FileText, GitCommitHorizontal, Map, MessageSquareText, RotateCw } from "lucide-react";
+import { AlertCircle, BookOpen, Bot, FileText, GitCommitHorizontal, Map, MessageSquareText, RotateCw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import type { Level, Score, Source } from "@/lib/contract";
+import type { AgentName, Level, Score, Source } from "@/lib/contract";
 import { cn } from "@/lib/utils";
 
 const KIND_ICON = {
@@ -113,5 +113,23 @@ export function SectionHeader({ eyebrow, title, children }: { eyebrow: string; t
       </div>
       {children}
     </div>
+  );
+}
+
+const AGENT_TEXT: Record<AgentName, { name: string; role: string }> = {
+  planner: { name: "Planner", role: "reads the syllabus" },
+  coach: { name: "Coach", role: "suggests what to try" },
+  checker: { name: "Checker", role: "compares before and after" },
+};
+
+/** Which agent produced this (they all share one Cognee memory). */
+export function AgentTag({ agent }: { agent: AgentName }) {
+  const a = AGENT_TEXT[agent];
+  if (!a) return null;
+  return (
+    <span title={`${a.name} ${a.role}`} className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-accent-foreground">
+      <Bot className="size-3" aria-hidden />
+      {a.name}
+    </span>
   );
 }

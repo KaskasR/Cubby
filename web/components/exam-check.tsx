@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, ClipboardCheck, Upload } from "lucide-react";
 
-import { ErrorBox, LevelBadge, MockBadge, Working } from "@/components/memory-ui";
+import { AgentTag, ErrorBox, LevelBadge, MockBadge, Working } from "@/components/memory-ui";
 import { SuggestionCard } from "@/components/suggestion-card";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
@@ -64,6 +64,7 @@ export function ExamCheck() {
         <div className="flex flex-wrap items-center gap-2">
           <ClipboardCheck className="size-4 text-primary" aria-hidden />
           <h2 id="exam-title" className="text-base font-semibold">Did it help?</h2>
+          {exam && <AgentTag agent={exam.agent} />}
           <MockBadge mock={exam?.mock} />
         </div>
         <p className="max-w-[68ch] text-sm text-muted-foreground">
@@ -92,7 +93,7 @@ export function ExamCheck() {
           </label>
           {file && <span className="text-sm text-muted-foreground">{file.name}</span>}
         </div>
-        {loading && <Working label="Comparing before and after for every student…" />}
+        {loading && <Working label="Checker is comparing before and after for every student…" />}
         {error && <ErrorBox message={error} onRetry={() => run()} />}
       </div>
 
