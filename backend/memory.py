@@ -207,3 +207,13 @@ async def results(lookups: Lookups) -> list[dict]:
             except ValueError:
                 pass
     return sorted(out, key=lambda r: r.get("at", ""))
+
+
+async def is_empty() -> bool:
+    """True when none of the three starting sources has been loaded into Cognee yet."""
+    try:
+        names = {d.name for d in await cognee.datasets.list_datasets()}
+    except Exception as exc:
+        # A store that was never created is empty; any other failure is a real error.
+        return type(exc).__name__ == "DatabaseNotCreatedError"
+    return not ({"student_tests", "teacher_notes", "skill_map"} & names)

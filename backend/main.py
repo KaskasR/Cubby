@@ -73,6 +73,12 @@ def _known_sources() -> dict[str, str]:
     return known_sources()
 
 
+async def _raise_if_empty() -> None:
+    """When memory is empty, say so plainly instead of a generic failure."""
+    if await memory.is_empty():
+        raise HTTPException(status_code=404, detail="Memory is empty. Load the sample data first.")
+
+
 @app.get("/health")
 async def health() -> dict:
     try:
@@ -96,9 +102,10 @@ async def ask(req: AskRequest) -> AskResponse:
         result = await ask_question(req.question, req.session_id)
     except Exception:
         logger.exception("Memory lookup failed")
+        await _raise_if_empty()
         raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
     if not result:
-        raise HTTPException(status_code=404, detail="Nothing in memory answers that yet. Load the sample data first.")
+        raise HTTPException(status_code=404, detail="Memory is empty. Load the sample data first.")
     return AskResponse(**result)
 
 
@@ -129,6 +136,7 @@ async def student(student_id: str, memory_on: bool = Query(True, alias="memory")
         page = await memory.student_page(student_id.lower())
     except Exception:
         logger.exception("Student page failed")
+        await _raise_if_empty()
         raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
     if page is None:
         raise HTTPException(status_code=404, detail="We don't know that student yet.")
@@ -163,6 +171,7 @@ async def class_roster(memory_on: bool = Query(True, alias="memory")) -> dict:
         students = memory.roster(memory.parse_tests(await memory.chunks("student_tests", "students", lk)))
     except Exception:
         logger.exception("Class roster failed")
+        await _raise_if_empty()
         raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
     return {"class_name": "Room 4", "students": students, "memory": {"enabled": True, "lookups": lk.count}, "mock": False}
 
@@ -179,6 +188,7 @@ async def plan(file: UploadFile = File(...), memory_on: bool = Form(True, alias=
         units = await plan_service.build_units(text, name, lk)
     except Exception:
         logger.exception("Planning failed")
+        await _raise_if_empty()
         raise HTTPException(status_code=502, detail="We couldn't build the plan. Please try again.")
     return {"units": units, "generic_advice": [], "memory": {"enabled": True, "lookups": lk.count},
             "agent": "planner", "mock": False}
@@ -224,6 +234,7 @@ async def exams(file: UploadFile = File(...), memory_on: bool = Form(True, alias
         raise HTTPException(status_code=422, detail="That doesn't look like an exam file. Please upload the exam table.")
     except Exception:
         logger.exception("Exam check failed")
+        await _raise_if_empty()
         raise HTTPException(status_code=502, detail="We couldn't check that exam. Please try again.")
     return {**result, "memory": {"enabled": True, "lookups": lk.count}, "agent": "checker", "mock": False}
 
