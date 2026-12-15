@@ -73,8 +73,8 @@ export function StudentView() {
       )}
 
       {data && memory && (
-        <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
-          <div className="space-y-6">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="min-w-0 space-y-6">
             {/* Skills over time */}
             <section className="surface overflow-hidden" aria-labelledby="skills-title">
               <div className="p-6 pb-3">
@@ -133,7 +133,7 @@ export function StudentView() {
             </section>
           </div>
 
-          <aside className="space-y-6">
+          <aside className="min-w-0 space-y-6">
             <section className="surface space-y-3 p-6" aria-labelledby="strengths-title">
               <div className="flex items-center gap-2">
                 <Star className="size-4 text-primary" aria-hidden />
