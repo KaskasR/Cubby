@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>bisy5azj3</task-id>
+<tool-use-id>toolu_01SFx7UsLGRvTtheYpauWHCN</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-kasrarategh-Desktop-cubby/15681920-ae3c-44ac-a1d3-84e958504a48/tasks/bisy5azj3.output</output-file>
+<status>completed</status>
+<summary>Background command "Load the three demo sources into local Cognee memory" completed (exit code 0)</summary>
+</task-notification>
