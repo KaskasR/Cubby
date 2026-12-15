@@ -26,8 +26,8 @@ def dataset_name_for(path: Path) -> str:
 
 
 def source_files() -> list[Path]:
-    """Every sample source in data/, in a stable order."""
-    return sorted(p for p in DATA_DIR.glob("*.md") if p.is_file())
+    """Every sample source in data/, in a stable order. Checkpoint files go to build_history instead."""
+    return sorted(p for p in DATA_DIR.glob("*.md") if p.is_file() and not p.name.startswith("checkpoint_"))
 
 
 __all__ = ["cognee", "REPO_ROOT", "DATA_DIR", "dataset_name_for", "source_files"]

@@ -6,6 +6,7 @@
 Run from the repo root:  .venv/bin/uvicorn main:app --app-dir backend --port 8000
 """
 import asyncio
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import logging
 import os
@@ -16,14 +17,28 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from ask_service import ask as ask_question, known_sources
-from mock_api import router as mock_router
+import build_history
 import memory
 import exam_service
 import plan_service
 
 logger = logging.getLogger("cubby")
 
-app = FastAPI(title="Cubby backend", version="0.1.0")
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    task = asyncio.create_task(_load_checkpoints())  # in the background, so the server starts at once
+    yield
+    task.cancel()
+
+
+async def _load_checkpoints() -> None:
+    try:
+        await build_history.sync()
+    except Exception:
+        logger.exception("Could not load the checkpoint into build_history")
+
+
+app = FastAPI(title="Cubby backend", version="0.1.0", lifespan=lifespan)
 
 # The web app runs on localhost:3000 during the demo. Override with WEB_ORIGIN if needed.
 app.add_middleware(
@@ -59,11 +74,15 @@ def _known_sources() -> dict[str, str]:
 
 
 @app.get("/health")
-def health() -> dict:
+async def health() -> dict:
+    try:
+        datasets = sorted(d.name for d in await memory.cognee.datasets.list_datasets())
+    except Exception:
+        datasets = sorted(_known_sources())
     return {
         "status": "ok",
         "llm_key_configured": bool(os.getenv("LLM_API_KEY")),
-        "datasets": sorted(_known_sources()),
+        "datasets": datasets,
         "mock": False,
     }
 
@@ -209,5 +228,19 @@ async def exams(file: UploadFile = File(...), memory_on: bool = Form(True, alias
     return {**result, "memory": {"enabled": True, "lookups": lk.count}, "agent": "checker", "mock": False}
 
 
-# Contract routes that aren't real yet are still mocks (registered last so real routes win).
-app.include_router(mock_router)
+class BuildAskIn(BaseModel):
+    question: str = Field(..., min_length=1, max_length=1000)
+
+
+@app.post("/build/ask")
+async def build_ask(body: BuildAskIn) -> dict:
+    """How was this built? Answered from the Entire checkpoint loaded into the build_history dataset."""
+    try:
+        result = await build_history.ask(body.question)
+    except Exception:
+        logger.exception("Build question failed")
+        raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
+    if not result:
+        raise HTTPException(status_code=404, detail="No decision checkpoint has been added to memory yet.")
+    lookups = result.pop("lookups")
+    return {**result, "memory": {"enabled": True, "lookups": lookups}, "mock": False}
