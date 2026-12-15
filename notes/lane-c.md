@@ -90,6 +90,31 @@ Checkpoints still show a teammate's full name, personal email and local paths. N
 ### Lane C
 RULES.md freeze line still says 3:15; waiting on Walter's go-ahead.
 
+
+## Pass 6 (2026-12-15 ~3:15 PM, main @ f16d87d)
+
+Progress: Lane A M1-M6 all ticked (M4 verified with my checkpoint file). Lane B added M7 (ontology grounding, data/skill_ontology.owl; Planner, Coach, Checker as separate agents). Snyk code 0, open-source 0 (MCP; Lane B's earlier scan listed 7 critical/high transitive Cognee issues). Web build and lint pass. No student names or answers hard-coded in backend/*.py.
+
+Still not run live: no LLM key in my checkout, so demo script, restart, empty-dataset and fixed-bug re-checks are unverified by me. This is now the biggest gap with the 3:45 freeze 30 minutes away.
+
+### Demo blockers
+- (Lane B) Still no Entire-Checkpoint trailer on any Lane B commit, including the new M7 commits (2b6e306, 1c0b3e4, ed712a7). Lane A's commits do have them. Must-have 4 and the decision story for Lane B's work are at risk. Lane B: run `entire status` and fix now.
+- (Walter) I need the key in my own .env to do the live pass: `cp .env.example .env && open -e .env`, paste, save.
+
+### Lane B
+- New in M7: please confirm the demo answer still names Maya, Leo, Sam after the ontology change and the three-agent split (I cannot test it yet).
+
+### Privacy
+Checkpoints read so far show no keys or tokens. A teammate's full name, personal email and local paths are in public transcripts.
+
+### Decision-checkpoint shortlist
+1. 01M9XV782J12WWGFZNFPPWZF7G (chosen, loaded as build_history).
+2. 01M9XWDS58R2DR86WYH335Q8DN: freeze moved to 3:45.
+3. Skill-map story: no checkpoint exists (Lane B commits unlinked).
+
+### Lane C
+RULES.md freeze line still says 3:15; waiting on Walter.
+
 ## Decision moments (shortlist of candidates for build_history checkpoint)
 
 1. 01M9XWDS58R2DR86WYH335Q8DN "Yes, move to 3:45": freeze moved, exam check and Leo's new plan brought into scope.
