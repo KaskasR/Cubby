@@ -131,7 +131,8 @@ HELPED_WORDS = re.compile(r"helped|clicked|working|better|finally|loves|great|qu
 
 async def student_page(student_id: str) -> dict | None:
     lk = Lookups()
-    t_chunks, n_chunks = await asyncio.gather(chunks("student_tests", student_id, lk), chunks("teacher_notes", student_id, lk))
+    t_chunks, n_chunks, saved = await asyncio.gather(
+        chunks("student_tests", student_id, lk), chunks("teacher_notes", student_id, lk), results(lk))
     tests = parse_tests(t_chunks)
     people = {s["id"]: s for s in roster(tests)}
     if student_id not in people:
@@ -168,10 +169,41 @@ async def student_page(student_id: str) -> dict | None:
         "student": people[student_id],
         "tests": [{"id": t["id"], "label": t["label"], "date": t["date"]} for t in tests],
         "skills": skills, "strengths": strengths, "helped_before": helped,
-        "notes": notes, "lookups": lk.count,
+        "notes": notes, "lookups": lk.count, "saved": saved,
     }
 
 
 async def remember_syllabus(filename: str, text: str) -> None:
     """Keep an uploaded syllabus in its own dataset, one per source."""
     await cognee.remember(f"Source: {filename}\n\n{text}", dataset_name="syllabus")
+
+
+# ---- teaching_results: what the teacher decided, and how it turned out ------------------------------------------
+
+RESULT_RE = re.compile(r"^- (DECISION|EXAM) (\{.*\})$", re.M)
+
+
+async def save_result(kind: str, record: dict) -> None:
+    """Append one JSON line to the teaching_results dataset in Cognee."""
+    import json
+
+    await cognee.remember(f"Source: teaching_results (written by the app)\n\n- {kind} {json.dumps(record)}",
+                          dataset_name="teaching_results")
+
+
+async def results(lookups: Lookups) -> list[dict]:
+    """Every saved decision and exam result, oldest first. Empty if nothing has been saved yet."""
+    import json
+
+    try:
+        texts = await chunks("teaching_results", "decisions and exam results", lookups)
+    except Exception:
+        return []
+    out = []
+    for text in texts:
+        for kind, body in RESULT_RE.findall(text):
+            try:
+                out.append({"kind": kind, **json.loads(body)})
+            except ValueError:
+                pass
+    return sorted(out, key=lambda r: r.get("at", ""))

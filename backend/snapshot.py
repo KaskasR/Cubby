@@ -20,6 +20,7 @@ def save() -> None:
 
 
 def restore() -> None:
+    (REPO_ROOT / ".suggestions.json").unlink(missing_ok=True)
     for f in FOLDERS:
         shutil.rmtree(REPO_ROOT / f, ignore_errors=True)
         shutil.copytree(SNAP / f, REPO_ROOT / f)

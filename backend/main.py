@@ -6,6 +6,7 @@
 Run from the repo root:  .venv/bin/uvicorn main:app --app-dir backend --port 8000
 """
 import asyncio
+from datetime import datetime, timezone
 import logging
 import os
 import signal
@@ -112,7 +113,8 @@ async def student(student_id: str, memory_on: bool = Query(True, alias="memory")
     if page is None:
         raise HTTPException(status_code=404, detail="We don't know that student yet.")
     lookups = page.pop("lookups")
-    return {**page, "try_next": None, "memory": {"enabled": True, "lookups": lookups}, "mock": False}
+    saved = page.pop("saved")
+    return {**page, "try_next": plan_service.try_next(student_id.lower(), saved), "memory": {"enabled": True, "lookups": lookups}, "mock": False}
 
 
 @app.post("/reset")
@@ -160,6 +162,32 @@ async def plan(file: UploadFile = File(...), memory_on: bool = Form(True, alias=
         raise HTTPException(status_code=502, detail="We couldn't build the plan. Please try again.")
     return {"units": units, "generic_advice": [], "memory": {"enabled": True, "lookups": lk.count},
             "agent": "planner", "mock": False}
+
+
+class DecisionIn(BaseModel):
+    teacher_id: str = Field(..., pattern="^(rivera|chen)$")
+    decision: str = Field(..., pattern="^(approve|reject)$")
+
+
+@app.post("/suggestions/{suggestion_id}/decision")
+async def decide(suggestion_id: str, body: DecisionIn) -> dict:
+    """Save the teacher's decision in the teaching_results dataset in Cognee (takes ~15 s)."""
+    sug = plan_service.SUGGESTIONS.get(suggestion_id)
+    if not sug:
+        raise HTTPException(status_code=404, detail="That suggestion isn't available any more. Plan again to get a fresh one.")
+    status = "approved" if body.decision == "approve" else "rejected"
+    teacher = memory.TEACHERS[body.teacher_id][0]
+    try:
+        await memory.save_result("DECISION", {
+            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "suggestion_id": sug["id"],
+            "student_id": sug["student_id"], "status": status, "teacher": teacher, "text": sug["text"], "why": sug["why"],
+            "replaces": sug.get("replaces"), "sources": sug["sources"], "agent": sug["agent"], "created_at": sug["created_at"]})
+    except Exception:
+        logger.exception("Saving decision failed")
+        raise HTTPException(status_code=502, detail="We couldn't save that decision. Please try again.")
+    sug["status"] = status
+    plan_service.save_suggestions()
+    return {"suggestion": sug, "mock": False}
 
 
 # Contract routes that aren't real yet are still mocks (registered last so real routes win).

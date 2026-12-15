@@ -40,3 +40,4 @@ next-env.d.ts
 # Reset snapshot of the pre-demo memory (local only)
 .snapshots/
 .reset-requested
+.suggestions.json
