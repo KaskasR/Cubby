@@ -18,6 +18,8 @@ Only Lane B writes this file.
 - Reset: POST /reset writes `.reset-requested` and stops the backend; the loop in dev.sh restores `.snapshots/` (made by backend/snapshot.py) and starts it again (~15 s). Works only when started with ./dev.sh.
 - /teachers and /class are real now (roster comes from the recalled tests).
 
+- Approvals and exam results are JSON lines in the `teaching_results` dataset (see memory.save_result). Proposed suggestions (not yet decided) are kept in `.suggestions.json` (gitignored; cleared by Reset) so a decision still works after a backend restart.
+
 ## Decision moments
 
 - **Skill map changed the Unit 3 plan** (commits d1d150d then a63d1cc).
@@ -37,6 +39,7 @@ Only Lane B writes this file.
 
 ## Milestones
 
+- [x] M5 (done 2:40 PM): GET /students/{id} fully real, POST /suggestions/{id}/decision saves to the `teaching_results` dataset in Cognee (~17 s). Evidence: approved Maya's grid-paper-arrays suggestion as Mr. Chen, restarted the backend, Maya's page in the browser still shows it "Approved" with sources (Ms. Rivera 2026-02-10 and 2025-10-02, Grade 3 Spring test, skill map); skills grid matches the answer key. Snyk code scan 0 issues.
 - [x] M3 (done 2:35 PM): POST /plan real. Evidence in the browser as Mr. Chen: memory off gives 3 generic tips, 0 lookups, no student names; memory on gives Unit 3 = Maya, Leo, Sam with reasons, sources (test, skill map, note) and a suggestion each; Unit 4 = nobody; matches docs/answer-key.md for all 5 units; same result after a backend restart. Snyk code scan 0 issues. The syllabus is also saved to Cognee as its own `syllabus` dataset.
 - [x] M2 (done 2:30 PM): Evidence: as Ms. Rivera I saved "Leo loves basketball..." in the app (POST /notes 201, saved into teacher_notes); after a backend restart, as Mr. Chen, Leo's page showed it with "Ms. Rivera · 2026-12-15". POST /reset restored the 2 original Leo notes (~15 s). Snyk code scan clean (one Low sha1 finding changed to sha256).
 - [x] M1 (done 2:4x PM): data loaded as student_tests, teacher_notes, skill_map; POST /ask real. Evidence: in the browser the answer names Maya, Leo, Sam (division scores 3/8, 2/8, 4/8) with sources skill_map, student_tests, teacher_notes; same answer after a backend restart.

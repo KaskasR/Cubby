@@ -40,7 +40,26 @@ def test_source(t: dict) -> dict:
     return {"dataset": "student_tests", "kind": "test", "label": t["full_label"], "date": t["date"]}
 
 
-SUGGESTIONS: dict[str, dict] = {}  # id -> suggestion, so a decision can find it (saved to Cognee when decided)
+import json as _json
+from pathlib import Path
+
+from cognee_setup import REPO_ROOT
+
+_STORE = REPO_ROOT / ".suggestions.json"  # proposals only; approvals and results are saved to Cognee
+
+
+def _load() -> dict[str, dict]:
+    try:
+        return _json.loads(_STORE.read_text())
+    except Exception:
+        return {}
+
+
+SUGGESTIONS: dict[str, dict] = _load()  # id -> suggestion, so a decision can find it after a restart
+
+
+def save_suggestions() -> None:
+    _STORE.write_text(_json.dumps(SUGGESTIONS))
 
 COACH_SYSTEM = (
     "You are Cubby's Coach for an elementary school teacher. Suggest ONE specific thing the teacher can try "
@@ -72,6 +91,7 @@ async def coach(student: dict, unit_id: str, weak: list[str], notes: list[dict],
            "status": "proposed", "agent": "coach", "replaces": None,
            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     SUGGESTIONS[sid] = sug
+    save_suggestions()
     return sug
 
 
@@ -140,3 +160,21 @@ async def generic_advice(syllabus_text: str) -> list[str]:
 def memory_off_units(syllabus_text: str) -> list[dict]:
     return [{"id": u["id"], "name": u["name"], "builds_on": [], "needs_help": [], "already_strong": [], "message": None}
             for u in parse_syllabus(syllabus_text)]
+
+
+def try_next(student_id: str, saved: list[dict]) -> dict | None:
+    """The suggestion to show on a student's page: their latest approved one (saved in Cognee, so it survives a
+    restart), otherwise the latest proposed one from the most recent plan."""
+    approved = [r for r in saved if r["kind"] == "DECISION" and r["student_id"] == student_id and r["status"] == "approved"]
+    rejected = {r["suggestion_id"] for r in saved if r["kind"] == "DECISION" and r["status"] == "rejected"}
+    if approved:
+        r = approved[-1]
+        return {"id": r["suggestion_id"], "student_id": student_id, "text": r["text"], "why": r["why"],
+                "sources": r.get("sources", []), "status": "approved", "agent": r.get("agent", "coach"),
+                "replaces": r.get("replaces"), "created_at": r.get("created_at", r["at"])}
+    open_ones = [x for x in SUGGESTIONS.values() if x["student_id"] == student_id and x["status"] == "proposed"
+                 and x["id"] not in rejected]
+    if not open_ones:
+        return None
+    open_ones.sort(key=lambda x: (x["id"].endswith("unit-3"), x["created_at"]), reverse=True)
+    return open_ones[0]
