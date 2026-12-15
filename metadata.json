@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9XWRJ0RYPX2GJS2AVM2F0KR",
+  "strategy": "manual-commit",
+  "branch": "lane-a",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "web/app/page.tsx",
+    "web/app/students/[id]/page.tsx",
+    "web/components/class-list.tsx",
+    "web/components/quick-note.tsx",
+    "web/components/student-view.tsx",
+    "web/components/suggestion-card.tsx"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 106272,
+    "cache_read_tokens": 1955784,
+    "output_tokens": 11054,
+    "api_call_count": 10
+  },
+  "redaction": {
+    "replacements": 92,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 0,
+      "entropy": 93,
+      "key_context": 12,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
