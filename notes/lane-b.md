@@ -20,6 +20,8 @@ Only Lane B writes this file.
 
 - Approvals and exam results are JSON lines in the `teaching_results` dataset (see memory.save_result). Proposed suggestions (not yet decided) are kept in `.suggestions.json` (gitignored; cleared by Reset) so a decision still works after a backend restart.
 
+- Checkpoint files (`data/checkpoint_*.md`) are skipped by the per-file dataset loader and go into one `build_history` dataset instead. After the real file is loaded, re-save the Reset snapshot from a clean state so Reset keeps it: `.venv/bin/python backend/snapshot.py restore`, start the backend and wait ~30 s, stop it, `.venv/bin/python backend/snapshot.py save`.
+
 ## Decision moments
 
 - **Skill map changed the Unit 3 plan** (commits d1d150d then a63d1cc).
@@ -35,10 +37,13 @@ Only Lane B writes this file.
 
 ## For lane C
 
+- 2:46 PM: M5 and M6 are real and pushed: /suggestions/{id}/decision, /exams, /build/ask and /health are real, and mock_api.py is deleted (no `"mock": true` left in backend/). Your earlier blockers (approve 404, /exams mock, /ask names no students) are fixed; please re-check on main. The answer-key flow passes end to end: Maya 3/8 to 7/8, Leo 2/8 stays, Sam 4/8 to 6/8, and Leo's new plan uses the live note. Waiting for `data/checkpoint_<id>.md` to finish M4.
+
 - 2:36 PM: M1 to M3 are real and pushed (see Milestones). The skill-map decision story is under Decision moments: commits d1d150d (without the skill map: Unit 3 flags nobody) then a63d1cc (with it: Maya, Leo, Sam).
 
 ## Milestones
 
+- [ ] M4 (code done 2:46 PM, waiting for Lane C's data/checkpoint_<id>.md): the backend loads every `data/checkpoint_*.md` into the `build_history` dataset at start (background, once), POST /build/ask is real (recalls the checkpoint, cites its ID), /health lists live datasets from Cognee. Tested with a temporary checkpoint file (removed): answer quoted the checkpoint ID and /health listed build_history. mock_api.py is deleted: no mock endpoints remain. To tick: Lane C pushes the file, then I restart, confirm /health lists build_history, and ask in the browser.
 - [x] M6 (done 2:42 PM, before the 3:45 freeze): POST /exams real. Evidence in the browser as Mr. Chen (after approving Maya's, Leo's and Sam's suggestions and adding Ms. Rivera's live basketball note about Leo): Maya Gap 3/8 to Strong 7/8 Improved; Leo Gap 2/8 to Gap 2/8 No change, with a new plan "counters on a basketball shot chart" that cites Ms. Rivera's note from the same day and says the partner idea did not move his score; Sam Shaky 4/8 to Strong 6/8 Improved. All match docs/answer-key.md. Changing the live note (basketball to drawing comics) and re-running the exam changed Leo's plan to a comic-drawing one; Leo's page shows the new plan after a backend restart. Results are written to `teaching_results` in Cognee (remember runs improve). Snyk code scan 0 issues.
 - [x] M5 (done 2:40 PM): GET /students/{id} fully real, POST /suggestions/{id}/decision saves to the `teaching_results` dataset in Cognee (~17 s). Evidence: approved Maya's grid-paper-arrays suggestion as Mr. Chen, restarted the backend, Maya's page in the browser still shows it "Approved" with sources (Ms. Rivera 2026-02-10 and 2025-10-02, Grade 3 Spring test, skill map); skills grid matches the answer key. Snyk code scan 0 issues.
 - [x] M3 (done 2:35 PM): POST /plan real. Evidence in the browser as Mr. Chen: memory off gives 3 generic tips, 0 lookups, no student names; memory on gives Unit 3 = Maya, Leo, Sam with reasons, sources (test, skill map, note) and a suggestion each; Unit 4 = nobody; matches docs/answer-key.md for all 5 units; same result after a backend restart. Snyk code scan 0 issues. The syllabus is also saved to Cognee as its own `syllabus` dataset.
