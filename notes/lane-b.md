@@ -10,6 +10,10 @@ Only Lane B writes this file.
   - httpx 0.29.0 (via litellm): 1 high (data amplification). Only used to call OpenAI.
   - Mediums remaining (all transitive through cognee): litellm x2, orjson, httpx, setuptools, pillow, pyyaml, loguru, gunicorn. gunicorn has a fix (27.0.0) but we don't run gunicorn; uvicorn serves the API.
 
+- M1 /ask design (5433ea5): Cognee's recall answers one dataset at a time and none alone can name the students (tests say "no fractions", skill map names no one). So /ask recalls from each dataset at runtime, then one LLM call (backend/llm.py, same key) combines the recalled text. Nothing is hard-coded.
+- Snyk: code scan of backend/ = 0 issues. The open-source scan needs `snyk_trust` on the folder, which I did not run without your OK; the earlier 7 critical/high (all transitive via cognee, no fix published) still stand.
+- Reset snapshot: `backend/snapshot.py save|restore` copies .cognee_system and .data_storage to .snapshots/ (gitignored).
+
 ## Decision moments
 
 ## For lane A
@@ -17,6 +21,8 @@ Only Lane B writes this file.
 ## For lane C
 
 ## Milestones
+
+- [x] M1 (done 2:4x PM): data loaded as student_tests, teacher_notes, skill_map; POST /ask real. Evidence: in the browser the answer names Maya, Leo, Sam (division scores 3/8, 2/8, 4/8) with sources skill_map, student_tests, teacher_notes; same answer after a backend restart.
 
 From PLAN.md section 2. Tick each with its evidence.
 
