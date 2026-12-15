@@ -5,7 +5,7 @@
 **The day's hard times:**
 - Hacking starts at 10:30.
 - The first checkpoint is due within 15 minutes of that.
-- **Feature freeze at 3:15.**
+- **Feature freeze at 3:45** (moved from 3:15 by the team).
 - **Submit by 4:15** (it closes at 4:30).
 - Judging at our table at 4:45.
 
@@ -38,8 +38,8 @@ We agree on an idea and write a one-page idea doc while Person A's Claude does t
 | **10:45–11:30** | Idea session (join once 1b is running). When 1b finishes, run **prompt 1c** (teammate guides) and send the OpenAI key to B and C privately. | **Idea session, hard stop at 11:30** (agenda in IDEA-TEMPLATE.md) | Idea session |
 | **11:30–11:45** | **Prompt 2:** idea doc → SPEC.md, all three answering gap questions (new session, Opus 5.5) | (together) | (together) |
 | **11:45–12:05** | **Prompt 3:** the plan (same session, Plan mode, Opus 5.5). Tell B and C when it's ready. | Follow SETUP-LANE-B.md, Steps 1–3 | Follow SETUP-LANE-C.md, Steps 1–3, then prompt 5c with the kickoff answers |
-| **~12:05–3:15** | Lane A: one `/goal` (prompt 4) runs through all your milestones. Test the app while it works. Lunch at 1:00; Claude keeps going. | Lane B: same, from Step 4 of your guide | Lane C: the `/loop` quality pass (prompt 4). **About 2:00: prompt 4c** (pick the decision checkpoint). Work on the pitch. |
-| **3:15** | **Feature freeze** (prompt 7) | Feature freeze | Call the freeze. **Prompt 8** (final pass + README). |
+| **~12:05–3:45** | Lane A: one `/goal` (prompt 4) runs through all your milestones. Test the app while it works. Lunch at 1:00; Claude keeps going. | Lane B: same, from Step 4 of your guide | Lane C: the `/loop` quality pass (prompt 4). **About 2:00: prompt 4c** (pick the decision checkpoint). Work on the pitch. |
+| **3:45** | **Feature freeze** (prompt 7) | Feature freeze | Call the freeze. **Prompt 8** (final pass + README). |
 | **3:45–4:15** | Fix what C reports. Rehearse. | Same | **Prompt 9** (demo script), rehearse twice, record a backup video. **Prompt 10** (project summary), then **submit the form yourself by 4:15.** |
 | **4:45** | Judging at our table | | |
 
@@ -134,7 +134,7 @@ Review the plan for product sense only, then approve it and switch back to Auto 
 **4. Start a lane** (each person, a fresh session on their own repo folder, Sonnet 5.5. B's and C's versions are in Step 4 of their guides.)
 
 Builders (Lane A shown; Lane B swaps the letter). **One goal runs through all your lane's milestones:**
-> /goal You are Lane A. Following CLAUDE.md, build all of Lane A's milestones in PLAN.md, in order. Check the time with `date`: the feature freeze is at 3:15 PM, so if a milestone won't fit, tell us in one line and propose a cut.
+> /goal You are Lane A. Following CLAUDE.md, build all of Lane A's milestones in PLAN.md, in order. Check the time with `date`: the feature freeze is at 3:45 PM, so if a milestone won't fit, tell us in one line and propose a cut.
 >
 > After each milestone:
 > 1. Sync: pull, merge, resolve conflicts keeping every lane's work, build, push.
@@ -196,7 +196,7 @@ Then tell Person B to paste prompt 5 (sync) so Lane B picks it up right away.
 **6. A bug you noticed** (builders)
 > While testing we saw: [what happened vs. what we expected]. Fix the ones in your lane. Put any that belong to another lane in your notes, under that lane's section.
 
-**7. Feature freeze** (Lanes A and B at 3:15. First type `/goal clear`, then paste:)
+**7. Feature freeze** (Lanes A and B at 3:45. First type `/goal clear`, then paste:)
 > Feature freeze: only fix bugs on the demo path, starting with the ones Lane C filed for you. Click through the full demo script, including the fresh-start moment after a restart, and fix anything in your lane that breaks. Make sure no mock or hard-coded answer is left on the demo path. Then add a friendly fallback in case Cognee or the AI call is slow or fails. Commit and push.
 
 **8. Final pass + README** (Person C, after the freeze. First type `Cancel the quality pass loop.`, then paste:)

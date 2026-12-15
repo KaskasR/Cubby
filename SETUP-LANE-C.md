@@ -86,7 +86,7 @@ Then tell me in 5 lines what's broken, who owns it, whether all five must-haves 
 | When... | Paste this |
 |---|---|
 | A builder just finished a milestone, or you want a pass right now | `Run a quality pass now, the same way the loop does.` |
-| Feature freeze time | Type `Cancel the quality pass loop.`, then use PLAYBOOK.md prompts 8, 9 and 10. |
+| Feature freeze time (3:45 PM) | Type `Cancel the quality pass loop.`, then use PLAYBOOK.md prompts 8, 9 and 10. |
 | A teammate says it's urgent that you get their latest work | `Sync with main now: pull, merge, resolve conflicts keeping every lane's work, build, push. Read the other lanes' notes, any proposed contract changes, the RULES.md summary and the Kickoff answers in SPONSORS.md, and act on anything addressed to you. Then tell me in 2 lines what changed from the other lanes.` |
 | You spot a bug yourself | `While testing we saw: [what happened vs. what we expected]. Reproduce it, then file it under the owning lane's section in your notes with a screenshot, and push.` |
 | The organizers update the rules | `Here are updated hackathon rules: [paste the text, give the link, or attach the file]. Update RULES.md (full text and the "What this means for us" summary). Commit and push. Then tell me in 3 lines anything that changes our plan.` Then tell the builders to sync. |

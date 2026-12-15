@@ -1,7 +1,7 @@
 # PLAN: Cubby
 
 Written 2:15 PM, Dec 15, by Lane A's planning session. Lanes start about 2:25 PM.
-**Feature freeze is 3:15 PM, so we have about 50 minutes of building.** Milestones are in order; build top to bottom. Everything below the freeze line only happens if the team moves the freeze. See SPEC.md for what "done" means and RULES.md for the five must-haves.
+**Feature freeze is 3:45 PM** (moved from 3:15 by the team at 2:15), so we have about 80 minutes of building. Milestones are in order; build top to bottom. Everything below the freeze line is only if we're ahead. See SPEC.md for what "done" means and RULES.md for the five must-haves.
 
 ## 1. Foundation (settled; no lane changes these alone)
 
@@ -39,17 +39,17 @@ Written 2:15 PM, Dec 15, by Lane A's planning session. Lanes start about 2:25 PM
 | **M1** | 2:55 | **Real sources answered through the UI** | Design tokens (indigo) and the top bar (Cubby name, teacher switch, memory switch with lookup count, Reset). An "Ask Cubby" box on My class that calls `POST /ask` and shows the answer with its source and dataset. | Load `student_tests`, `teacher_notes` and `skill_map` as separate datasets. `POST /ask` answers "Which students will need help with fractions, and why?" from a runtime recall, with sources. Snapshot the loaded memory for Reset. | In the browser, the answer names Maya, Leo and Sam and shows which dataset and file it came from. Proven again after a backend restart. |
 | **M2** | 3:05 | **Fresh start works** | Quick note box (teacher switch decides the author). Student page shell: notes list with author and date; the rest from mocks. | `POST /notes` real (saved into `teacher_notes`). `GET /students/{id}` returns real `notes`. `POST /reset` real. | As Ms. Rivera, add a note about Leo, restart the backend, switch to Mr. Chen: Leo's page shows the note with her name and date. |
 | **M3** | 3:15 | **Plan from the syllabus, with the memory switch** | My class: syllabus upload, one row per unit (who needs help, the earlier skill, who's strong), sources on each claim; generic advice when memory is off. | `POST /plan` real: memory on flags Unit 3 = Maya, Leo, Sam; Unit 4 = nobody; memory off returns only generic advice and `lookups: 0`. | The before-and-after works in the browser and matches the answer key. |
-| **M4** | 3:15 | **Checkpoint as its own dataset** (late, small) | Nothing required. Stretch: the "How was this built?" box. | When Lane C has written `data/checkpoint_<id>.md`, load it as the `build_history` dataset. Stretch: `POST /build/ask` real. | `GET /health` lists `build_history`; a recall about how the app was built cites the checkpoint ID. |
-| **— freeze line —** | **3:15** | Only bug fixes on the demo path after this, unless the team moves the freeze. | | | |
-| M5 | | Student page real | Skills grid, strengths, what's helped, Try this next with Approve | `GET /students/{id}` fully real; `POST /suggestions/{id}/decision` saves to `teaching_results` | Maya's page matches the answer key; an approval survives a restart |
-| M6 | | Did it help? and Leo's new plan | Screen 3 | `POST /exams` real, `improve` on results, Leo's new suggestion uses the live note | Matches the answer key; changing the live note changes Leo's plan |
+| **M4** | 3:20 | **Checkpoint as its own dataset** (late, small) | Nothing required. Stretch: the "How was this built?" box. | When Lane C has written `data/checkpoint_<id>.md`, load it as the `build_history` dataset. Stretch: `POST /build/ask` real. | `GET /health` lists `build_history`; a recall about how the app was built cites the checkpoint ID. |
+| **M5** | 3:30 | **Student page real** | Skills grid, strengths, what's helped, Try this next with Approve | `GET /students/{id}` fully real; `POST /suggestions/{id}/decision` saves to `teaching_results` | Maya's page matches the answer key; an approval survives a restart |
+| **M6** | 3:45 | **Did it help? and Leo's new plan** | Screen 3 | `POST /exams` real, `improve` on results, Leo's new suggestion uses the live note | Matches the answer key; changing the live note changes Leo's plan |
+| **— freeze line —** | **3:45** | Only bug fixes on the demo path after this. | | | |
 | M7 | | Bonuses (SPEC Tier 2), in SPEC order | Agent labels; motion pass | Planner/Coach/Checker as separate agents on one memory; ontology grounding; MCP only if all else passes | |
 
-**Honest scope note:** with 50 minutes, the SPEC demo steps 6 (exam check and Leo's new plan) won't be real by 3:15. The demo as of the freeze is steps 1–5 and 7: note, restart, memory off vs. on, Unit 3 plan with sources, and the Entire checkpoint. Moving the freeze to about 3:45 gives M5 and M6 a real chance and still leaves 30 minutes before the 4:15 submission.
+**Scope note:** M1–M4 are the must-pass demo (note, restart, memory off vs. on, Unit 3 plan with sources, the Entire checkpoint). M5 and M6 complete demo step 6 (exam check and Leo's new plan) and are tight: if M6 isn't real by 3:45, cut it and demo steps 1–5 and 7. After the freeze: 30 minutes of fixes, rehearsal and submission by 4:15.
 
 **The Entire decision story** stays as SPEC says: during M3, Lane B first commits Unit 3 working **without** the skill map (note the answer), then **with** it, and logs what changed under "Decision moments" in `notes/lane-b.md`.
 
-**Lane C's schedule:** setup and kickoff answers now; first quality pass right after M1 (~2:55); pick the decision checkpoint and write `data/checkpoint_<id>.md` by 3:05 so M4 can load it; full pass at the freeze; then PLAYBOOK prompts 8–10.
+**Lane C's schedule:** setup and kickoff answers now; first quality pass right after M1 (~2:55); pick the decision checkpoint and write `data/checkpoint_<id>.md` by 3:10 so M4 can load it; passes after M3 and M5; full pass at the 3:45 freeze; then PLAYBOOK prompts 8–10 and submit by 4:15.
 
 ## 3. Lanes: who owns which files
 

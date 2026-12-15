@@ -55,7 +55,7 @@ Don't change any project file except .env. If a step fails, explain in one sente
 2. Paste this and press Enter:
 
 ```
-/goal You are Lane B. Following CLAUDE.md, build all of Lane B's milestones in PLAN.md, in order. Check the time with `date`: the feature freeze is at 3:15 PM, so if a milestone won't fit, tell us in one line and propose a cut.
+/goal You are Lane B. Following CLAUDE.md, build all of Lane B's milestones in PLAN.md, in order. Check the time with `date`: the feature freeze is at 3:45 PM, so if a milestone won't fit, tell us in one line and propose a cut.
 
 After each milestone:
 1. Sync: pull, merge, resolve conflicts keeping every lane's work, build, push.
@@ -80,7 +80,7 @@ The goal is met when every Lane B milestone is ticked off with that evidence and
 | When... | Paste this |
 |---|---|
 | The goal stopped before all milestones were done | The prompt from Step 4 again. The checklist in your notes tells Claude where it left off. If things seem off, use a new session in the project folder. |
-| Feature freeze (3:15 PM) | First type `/goal clear`, then paste: `Feature freeze: only fix bugs on the demo path, starting with the ones Lane C filed for you. Click through the full demo script, including the fresh-start moment after a restart, and fix anything in your lane that breaks. Make sure no mock or hard-coded answer is left on the demo path. Then add a friendly fallback in case Cognee or the AI call is slow or fails. Commit and push.` |
+| Feature freeze (3:45 PM) | First type `/goal clear`, then paste: `Feature freeze: only fix bugs on the demo path, starting with the ones Lane C filed for you. Click through the full demo script, including the fresh-start moment after a restart, and fix anything in your lane that breaks. Make sure no mock or hard-coded answer is left on the demo path. Then add a friendly fallback in case Cognee or the AI call is slow or fails. Commit and push.` |
 | A teammate says it's urgent that you get their latest work | `Sync with main now: pull, merge, resolve conflicts keeping every lane's work, build, push. Read the other lanes' notes, any proposed contract changes, the RULES.md summary and the Kickoff answers in SPONSORS.md, and act on anything addressed to you. Then tell me in 2 lines what changed from the other lanes.` |
 | Kasra says a contract change is urgent | `Sync, then review the proposed contract change in PLAN.md. If it's safe, accept it: move it into the Contract section, update your side, push, and note it in your lane's notes. If it would break something on our side, write why in your notes and suggest an alternative.` |
 | You spot a bug while testing | `While testing we saw: [what happened vs. what we expected]. Fix the ones in your lane. Put any that belong to another lane in your notes, under that lane's section.` |
