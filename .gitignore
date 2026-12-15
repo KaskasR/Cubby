@@ -1,0 +1,38 @@
+# Secrets: keys live only in .env, never committed
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Cognee local storage (memory lives on disk, never committed)
+.cognee_system/
+.cognee_data/
+.cognee_cache/
+.data_storage/
+.anon_id
+cognee_system/
+cognee_data/
+**/.cognee_system/
+**/.data_storage/
+.venv/lib/python*/site-packages/cognee/.cognee_system/
+.venv/lib/python*/site-packages/cognee/.data_storage/
+logs/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
