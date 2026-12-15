@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Brain, RotateCcw } from "lucide-react";
+import { Suspense, useState } from "react";
+import { usePathname } from "next/navigation";
+import { RotateCcw } from "lucide-react";
+
+import { CubbyLogo } from "@/components/cubby-logo";
 
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -41,47 +44,43 @@ export function TopBar() {
   }
 
   return (
-    <header className="z-30 md:sticky md:top-0 border-b border-border/70 bg-background/75 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-6 py-3">
-        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-md text-foreground">
-          <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-card)]">
-            <Brain className="size-4.5" aria-hidden />
-          </span>
-          <span className="text-[17px] font-semibold tracking-tight">Cubby</span>
-          <span className="hidden text-sm text-muted-foreground sm:inline">· Room 4</span>
+    <header className="z-30 bg-background/80 backdrop-blur-md md:sticky md:top-0">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
+        <Link href="/" className="flex min-h-11 items-center rounded-md" aria-label="Cubby home">
+          <CubbyLogo />
         </Link>
 
-        <div role="group" aria-label="Who is using Cubby" className="flex rounded-lg border bg-muted/60 p-1">
-          {TEACHERS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              aria-pressed={teacher === t.id}
-              onClick={() => setTeacher(t.id)}
-              className={cn(
-                "min-h-9 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors duration-150",
-                teacher === t.id && "bg-card text-foreground shadow-[var(--shadow-card)]",
-              )}
-            >
-              {t.name} <span className="hidden font-normal text-muted-foreground md:inline">· {t.grade}</span>
-            </button>
-          ))}
-        </div>
+        {/* Only the nav reads the URL, so only it sits in a Suspense boundary (Next 16 rule); the switches hydrate normally. */}
+        <Suspense fallback={<div className="hidden flex-1 lg:block" />}>
+          <NavPills />
+        </Suspense>
 
-        <div className="ml-auto flex flex-wrap items-center gap-3">
+        <div className="ml-auto flex flex-wrap items-center gap-2 lg:ml-0">
+          <div role="group" aria-label="Who is using Cubby" className="flex rounded-xl bg-card p-1 shadow-[var(--shadow-card)]">
+            {TEACHERS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={teacher === t.id}
+                onClick={() => setTeacher(t.id)}
+                className={cn(
+                  "min-h-9 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150",
+                  teacher === t.id && "bg-primary text-primary-foreground",
+                )}
+              >
+                {t.name}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             role="switch"
             aria-checked={memory}
             onClick={() => setMemory(!memory)}
-            className="group flex min-h-11 items-center gap-2.5 rounded-lg px-2 text-sm font-medium"
+            className="flex min-h-11 items-center gap-2.5 rounded-xl bg-card px-3 text-sm font-medium shadow-[var(--shadow-card)]"
           >
-            <span
-              className={cn(
-                "relative inline-flex h-6 w-10 items-center rounded-full transition-colors duration-200",
-                memory ? "bg-primary" : "bg-input",
-              )}
-            >
+            <span className={cn("relative inline-flex h-6 w-10 items-center rounded-full transition-colors duration-200", memory ? "bg-blue" : "bg-input")}>
               <span
                 className={cn(
                   "inline-block size-5 rounded-full bg-white shadow transition-transform duration-200 [transition-timing-function:var(--ease-out-soft)]",
@@ -89,14 +88,16 @@ export function TopBar() {
                 )}
               />
             </span>
-            Memory {memory ? "on" : "off"}
+            <span>
+              Memory {memory ? "on" : "off"}
+              <span className="block text-[11px] font-normal tabular-nums text-muted-foreground" aria-live="polite">
+                {!memory ? "0 lookups" : lookups === null ? "ready" : `${lookups} lookup${lookups === 1 ? "" : "s"}`}
+              </span>
+            </span>
           </button>
-          <span className="min-w-[8.5rem] text-xs tabular-nums text-muted-foreground" aria-live="polite">
-            {!memory ? "0 memory lookups" : lookups === null ? "Memory ready" : `${lookups} memory lookup${lookups === 1 ? "" : "s"}`}
-          </span>
 
           {confirming ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 rounded-xl bg-card px-2 py-1 shadow-[var(--shadow-card)]">
               <span className="text-sm text-muted-foreground">Back to the starting data?</span>
               <Button size="sm" variant="destructive" className="min-h-9" onClick={reset} disabled={resetting}>
                 {resetting ? "Restoring memory…" : "Reset"}
@@ -106,13 +107,45 @@ export function TopBar() {
               </Button>
             </div>
           ) : (
-            <Button size="sm" variant="outline" className="min-h-9" onClick={() => setConfirming(true)}>
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="flex min-h-11 items-center gap-1.5 rounded-xl bg-card px-3 text-sm font-medium shadow-[var(--shadow-card)]"
+            >
               <RotateCcw className="size-3.5" aria-hidden /> Reset
-            </Button>
+            </button>
           )}
         </div>
       </div>
       {resetError && <p role="alert" className="mx-auto max-w-6xl px-6 pb-2 text-sm text-destructive">{resetError}</p>}
     </header>
+  );
+}
+
+function NavPills() {
+  const path = usePathname();
+  const NAV = [
+    { href: "/", label: "My class", active: path === "/" },
+    { href: "/#plan-title", label: "Plan", active: false },
+    { href: "/students/maya", label: "Students", active: path.startsWith("/students") },
+    { href: "/#exam-title", label: "Did it help?", active: false },
+    { href: "/#build-title", label: "How it was built", active: false },
+  ];
+  return (
+    <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+      {NAV.map((n) => (
+        <Link
+          key={n.label}
+          href={n.href}
+          aria-current={n.active ? "page" : undefined}
+          className={cn(
+            "flex min-h-11 items-center rounded-xl px-4 text-[15px] font-medium text-foreground/80 transition-colors duration-150 hover:text-foreground",
+            n.active && "bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_oklch(0_0_0/45%)] hover:text-primary-foreground",
+          )}
+        >
+          {n.label}
+        </Link>
+      ))}
+    </nav>
   );
 }
