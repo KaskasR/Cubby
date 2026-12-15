@@ -3,8 +3,8 @@
 Lane C writes data/checkpoint_<id>.md (the checkpoint ID on the first line, then the excerpt). Each one is loaded
 into the build_history dataset in Cognee once, at backend start.
 """
-import asyncio
 import logging
+import re
 
 from cognee_setup import DATA_DIR, cognee
 from llm import complete
@@ -24,8 +24,9 @@ def checkpoint_files():
 
 
 def checkpoint_id(text: str) -> str:
-    first = text.strip().splitlines()[0] if text.strip() else ""
-    return first.lstrip("# ").replace("Checkpoint", "").replace("checkpoint", "").strip(" :`") or "unknown"
+    """The Entire checkpoint ID: the first 26-character ID in the text."""
+    m = re.search(r"\b[0-9A-Z]{26}\b", text)
+    return m.group(0) if m else "unknown"
 
 
 async def sync() -> None:
@@ -54,6 +55,6 @@ async def ask(question: str) -> dict | None:
     lk.count += 1
     context = "\n\n".join(texts + [r.text for r in graph if getattr(r, "text", None)])
     answer = await complete(SYSTEM, f"Question: {question}\n\nRecalled checkpoint text:\n{context}")
-    sources = [{"dataset": "build_history", "kind": "checkpoint", "label": f"Entire checkpoint {checkpoint_id(t.split(chr(10) + chr(10), 1)[-1])}",
+    sources = [{"dataset": "build_history", "kind": "checkpoint", "label": f"Entire checkpoint {checkpoint_id(t)}",
                 "excerpt": t.split("\n\n", 1)[-1][:300]} for t in texts]
     return {"answer": answer, "sources": sources, "lookups": lk.count}
