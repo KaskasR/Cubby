@@ -1,0 +1,18 @@
+/goal You are Lane A. Following CLAUDE.md, build all of Lane A's milestones in PLAN.md, in order. Check the time with date: the feature freeze is at 3:45 PM, so if a milestone won't fit, tell us in one line and propose a cut.
+
+After each milestone:
+
+1. Sync: pull, merge, resolve conflicts keeping every lane's work, build, push.
+2. Read the other lanes' notes and any proposed contract changes in PLAN.md, and act on anything addressed to you, Lane C's demo blockers first.
+3. Tick the milestone off in your notes with its evidence, and log any real decision under "Decision moments" with its commit hash.
+4. Tell me in 2 lines what you finished and what's next.
+
+
+A milestone counts as done only when:
+
+* every SPEC.md acceptance criterion it covers has been checked in the browser with a screenshot shown, and anything memory-related has been proven after a backend restart
+* a Snyk scan of your lane shows no critical or high findings
+* the work is merged with the latest main and pushed
+
+
+The goal is met when every Lane A milestone is ticked off with that evidence and you've shown me the final checklist.
