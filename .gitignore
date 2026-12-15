@@ -41,3 +41,4 @@ next-env.d.ts
 .snapshots/
 .reset-requested
 .suggestions.json
+.mcp-venv/
