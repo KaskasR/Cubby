@@ -1,0 +1,15 @@
+<pasted_content id="e647">
+You're setting up my laptop so I can work as Lane B on a team hackathon project. I'm not technical. Do every technical step yourself, and stop only when I need to click something, log in, or paste something, then tell me exactly what to do, in plain English. The project repo is public and Entire publishes Claude transcripts, so never ask me to paste a key into this chat and never print one.
+
+1. Make sure git, Node.js (LTS), the GitHub CLI and Python 3.11 are installed (use uv for Python if it's missing or too old). Install anything that's missing.
+2. Log me in to GitHub with the GitHub CLI as andrewwang1003 (I'll finish in my browser), and make sure git uses that login.
+3. Make sure the Entire CLI is installed (entire.com) and run `entire login` (I'll finish in my browser).
+4. On my Desktop, run `entire repo clone gh/kaskasr/cubby`. That creates the folder cubby. Inside it, run `entire enable`, choose Claude Code, and confirm with `entire status`.
+5. In that folder, install the project's dependencies and set up the Python environment, following the Commands section of CLAUDE.md.
+6. Create .env from .env.example. Open .env in a text editor for me and tell me where to paste LLM_API_KEY (my OpenAI key), then wait until I say I've saved it. Check the key works without printing it.
+7. Make sure the Snyk MCP server (Snyk Studio) is connected to Claude Code and I'm logged in to Snyk. If it isn't, set it up; I'll log in when you tell me to.
+8. Start the app locally the way CLAUDE.md's Commands say, run the Cognee success check, and open the app in the browser to check it works.
+9. Read CLAUDE.md, the RULES.md summary, and SPEC.md and PLAN.md if they exist yet. If the plan isn't written yet, just tell me setup is done. If it is, tell me in 3 short lines: what we're building, what Lane B owns, and what Lane B does first.
+
+Don't change any project file except .env. If a step fails, explain in one sentence what went wrong, fix it, and keep going.
+</pasted_content id="e647">

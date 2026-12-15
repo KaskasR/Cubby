@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9Y09BXJR05YA6A1S9B7NV8Z",
+  "strategy": "manual-commit",
+  "checkpoints_count": 13,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 510,
+    "cache_creation_tokens": 294515,
+    "cache_read_tokens": 42746811,
+    "output_tokens": 129180,
+    "api_call_count": 211
+  },
+  "redaction": {
+    "replacements": 135,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 4,
+      "credentialed_uri": 0,
+      "entropy": 116,
+      "key_context": 14,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "linked_commits": [
+    {
+      "sha": "cfd6cda323caa943fe6f2e45530426487aedb6ca",
+      "repo": "gh/kaskasr/cubby"
+    }
+  ]
+}
