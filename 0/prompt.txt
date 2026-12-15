@@ -1,0 +1,9 @@
+what does Lane B's own earlier scan listed 7 critical/high issues in Cognee's dependencies mean
+
+---
+
+can we fix these issues? or is it the issues of cognee and snyk
+
+---
+
+Run a quality pass now, the same way the loop does.
