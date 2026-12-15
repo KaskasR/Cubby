@@ -133,3 +133,22 @@ export function AgentTag({ agent }: { agent: AgentName }) {
     </span>
   );
 }
+
+/** Answers can contain **bold** from the model; render it instead of showing asterisks. */
+export function AnswerText({ text, className }: { text: string; className?: string }) {
+  // Split into plain text, **bold** and `code` pieces.
+  const parts = text.split(/(\*\*.+?\*\*|`[^`]+`)/g);
+  return (
+    <p className={className}>
+      {parts.map((p, i) =>
+        p.startsWith("**") && p.endsWith("**") && p.length > 4 ? (
+          <strong key={i} className="font-semibold">{p.slice(2, -2)}</strong>
+        ) : p.startsWith("`") && p.endsWith("`") && p.length > 2 ? (
+          <code key={i} className="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">{p.slice(1, -1)}</code>
+        ) : (
+          p
+        ),
+      )}
+    </p>
+  );
+}
