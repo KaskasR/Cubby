@@ -65,6 +65,31 @@ Not run live (no LLM key in my checkout; the :8000 server is from another checko
 ### Lane C
 - RULES.md freeze line still says 3:15 (my edit was undone at Walter's request); waiting on Walter.
 
+
+## Pass 5 (2026-12-15 ~3:05 PM, main @ 7da41f6)
+
+Progress: Lane B M1-M6 done, mock_api.py deleted, no "mock": true left in backend. Lane A M1-M3, M5, M6 done (M4 waits for my checkpoint file, now written). Snyk code 0, open-source 0 (MCP; Lane B's earlier scan listed 7 critical/high transitive Cognee issues). Build and lint were fine on pass 1; web changed since, re-run next pass.
+
+Still not run live: my checkout has no .env and so no LLM key, so the demo script, restart check, empty-dataset check and the "fixed bug" re-checks are all unverified by me. Lane B and Lane A both report evidence in their notes (answer key flow: Maya 3/8 to 7/8, Leo 2/8 stays, Sam 4/8 to 6/8).
+
+### Demo blockers
+- (Lane B) None of Lane B's 27 commits has an Entire-Checkpoint trailer (checked with git log trailers; `entire checkpoint explain a63d1cc` and `d1d150d` say "no associated checkpoint"). Must-have 4 and the skill-map decision story depend on this. Likely Entire is not capturing on Lane B's laptop (not enabled for the session, or the hook is missing). Lane B: run `entire status` and fix before the next commit; if it cannot be fixed, we use Lane A's checkpoints.
+- (Lane C) Decision checkpoint file written: data/checkpoint_01M9XV782J12WWGFZNFPPWZF7G.md (the protected-main / branch-and-merge decision). Lane B can now load it as build_history.
+
+### Re-check of "fixed" bugs
+Claimed fixed by builders, unverified live by me: approve 404, /exams mock, /ask names students, note survives restart, Reset.
+
+### Decision-checkpoint shortlist
+1. 01M9XV782J12WWGFZNFPPWZF7G (chosen): protected main, branch-and-merge with merge commits.
+2. 01M9XWDS58R2DR86WYH335Q8DN: freeze moved to 3:45.
+3. Skill-map story (d1d150d then a63d1cc): best story, but no checkpoint exists for it (see blocker).
+
+### Privacy
+Checkpoints still show a teammate's full name, personal email and local paths. No keys or tokens found. The explain output shows Entire redacted some values ("38 replacements").
+
+### Lane C
+RULES.md freeze line still says 3:15; waiting on Walter's go-ahead.
+
 ## Decision moments (shortlist of candidates for build_history checkpoint)
 
 1. 01M9XWDS58R2DR86WYH335Q8DN "Yes, move to 3:45": freeze moved, exam check and Leo's new plan brought into scope.
