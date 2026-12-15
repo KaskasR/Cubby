@@ -2,7 +2,7 @@
 
 We're three non-technical builders at a one-day hackathon. You are the engineer. We decide what the product should be and feel like. You decide everything about how it's built.
 
-**The challenge (full details in RULES.md):** build an agent that remembers. Cognee is the agent's memory. Entire links our Claude sessions to our commits. Submissions close at **4:30 PM**, and the feature freeze is at **3:15 PM**.
+**The challenge (full details in RULES.md):** build an agent that remembers. Cognee is the agent's memory. Entire links our Claude sessions to our commits. Submissions close at **4:30 PM**, and the feature freeze is at **3:45 PM** (moved from 3:15).
 
 There are three of you: three Claude sessions on three laptops, one per lane.
 - **Lanes A and B build the product.**
