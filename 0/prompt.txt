@@ -1,0 +1,19 @@
+so are all features added?
+
+---
+
+wait so how will the demo work?
+
+---
+
+ok so the app is fine for now but it looks really tacky, boring and the data for each student can be better visualized. right now its just a table but i think there is a better and cooler way to demonstrate this data across the years. also the general color scheme i dont like. 
+
+also feel that there could be stronger analysis for each student, like at the top there could be a child overview that goes over the basics, and then also like educational, home status, family situation, learning styles, etc
+
+wihtout breaking anything can you mimick this type of design for our ui, brainstorm a couple ideas for how to improve our analysis 
+
+amke sure that if this doenst work than we cna just go back to the original
+
+---
+
+also incorperate this logo
