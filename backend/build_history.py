@@ -48,7 +48,11 @@ async def sync() -> None:
 
 async def ask(question: str) -> dict | None:
     lk = Lookups()
-    texts = await chunks("build_history", question, lk)
+    try:
+        texts = await chunks("build_history", question, lk)
+    except Exception:  # no build_history dataset yet: nothing about how the app was built is in memory
+        return None
+    texts = [t for t in texts if checkpoint_id(t) != "unknown"]  # real checkpoint text only, not status messages
     if not texts:
         return None
     graph = await cognee.recall(question, datasets=["build_history"])
