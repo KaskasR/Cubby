@@ -1,0 +1,6 @@
+@"/Users/kasrarategh/Downloads/Teacher Dashboard Ideas.md.pdf"
+see how the arrow is too close to the edge here: 
+
+i see now the tests open like the class averages, i was hoping that it would actaully open like literal completed exam of the student. 
+
+also can you implement all these features:
