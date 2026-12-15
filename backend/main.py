@@ -10,13 +10,14 @@ import logging
 import os
 import signal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from ask_service import ask as ask_question, known_sources
 from mock_api import router as mock_router
 import memory
+import plan_service
 
 logger = logging.getLogger("cubby")
 
@@ -142,6 +143,19 @@ async def class_roster(memory_on: bool = Query(True, alias="memory")) -> dict:
         logger.exception("Class roster failed")
         raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
     return {"class_name": "Room 4", "students": students, "memory": {"enabled": True, "lookups": lk.count}, "mock": False}
+
+
+@app.post("/plan")
+async def plan(file: UploadFile = File(...), memory_on: bool = Form(True, alias="memory")) -> dict:
+    text = (await file.read(200_000)).decode("utf-8", errors="replace")
+    lk = memory.Lookups()
+    try:
+        units = await plan_service.build_units(text, lk)
+    except Exception:
+        logger.exception("Planning failed")
+        raise HTTPException(status_code=502, detail="We couldn't build the plan. Please try again.")
+    return {"units": units, "generic_advice": [], "memory": {"enabled": True, "lookups": lk.count},
+            "agent": "planner", "mock": False}
 
 
 # Contract routes that aren't real yet are still mocks (registered last so real routes win).
