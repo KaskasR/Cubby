@@ -153,3 +153,44 @@ To reproduce: snyk_sca_scan with path backend, command .venv/bin/python, file re
 
 ### Not done
 No live run (no LLM key in my checkout); RULES.md freeze line still 3:15 (waiting on Walter).
+
+## Pass 9 (2026-12-15 3:35 PM, main @ 6017bd8; freeze 3:45)
+
+New: Lane A class-at-a-glance heatmap and student test papers (fc5b906, checkpoint 01M9Y0N6406HC8S460WFHTK8A4); Lane B small commits. Web build and lint pass. Snyk code 0. Snyk web open-source 0. Snyk Python (backend/requirements.txt with .venv): still the same 17 (2 critical, 5 high, 9 medium, 1 low), all via cognee 1.6.13, no patch published for the critical/high ones.
+
+### Demo blockers
+- (Lane B) Lane B's commits still carry no Entire-Checkpoint trailer (0 of 27+ in the last 2 hours). Fix before the freeze or the decision story and must-have 4 rest on Lane A's checkpoints only.
+- (Walter) No LLM key in my .env, so I still have not run the demo script, restart check, empty-dataset check or fixed-bug re-checks. With the freeze at 3:45 this is the last chance for a live pass.
+
+### Lane C
+- RULES.md freeze line still says 3:15; waiting on Walter.
+
+## Pass 10: FIRST LIVE PASS (2026-12-15 ~3:50 PM, main @ a14d3ff+)
+
+Ran my own backend (port 8100) and web (port 3100) with a fresh memory folder and the real key (not printed). Ports 8000 and 3000 are held by another checkout's old processes, so I used my own.
+
+### Must-haves
+1. **Two sources as separate datasets: PASS.** After `memory_app.py load`, /health lists build_history, skill_map, student_tests, teacher_notes (plus syllabus after the first plan upload).
+2. **No hard-coded answers: PASS.** Code grep clean (passes 1-9), and answers change with the data: with an empty memory /ask failed, after loading it named students.
+3. **Fresh start: PASS.** Loaded memory in one process, started a new backend process, asked "Which students will need help with fractions, and why?" and got Maya 3/8, Leo 2/8, Sam 4/8 with sources skill_map, student_tests, teacher_notes. Also in the browser (screenshot taken).
+4. **Load-bearing: PASS.** Empty memory: /ask and /class returned "Memory lookup failed" (no answer). Memory off: /plan returns 0 lookups, no students, only generic advice. Memory on: 4 lookups, Unit 3 names Maya, Leo, Sam with reasons and sources.
+5. **Entire: PARTIAL.** Lane A and Lane C commits are linked. Lane B: 0 linked commits in the last 3 hours (see blocker).
+
+### SPEC demo script, run through the API plus the browser
+- Note as Ms. Rivera for Leo (made-up detail: drum pad, quiet when timed): saved in 5.6 s, credited and dated.
+- Backend restarted; as Mr. Chen, Leo's page shows that note: PASS.
+- Syllabus upload, memory on vs off: PASS (above). Approve Leo's suggestion: 200, status approved.
+- Unit 3 exam: Maya 3/8 to 7/8 improved, Leo 2/8 unchanged, Sam 4/8 to 6/8 improved: matches docs/answer-key.md.
+- Leo's new plan: untimed partner arrays with counters; reason cites the 2026-12-15 note typed before the restart and says the drum-pad routine did not move his score; no flash cards: PASS.
+- "How was this built?": answers from checkpoint 01M9XV782J12WWGFZNFPPWZF7G with the ID as source: PASS.
+- Browser: page loads with 6 students and 6 sources; Ask box returned the answer with source names. Not clicked in the browser: Reset, class heatmap, test papers, teacher switch.
+
+### Bugs re-checked
+Approve 404: fixed. /exams mock: fixed. /ask names no students: fixed (3 of 3 runs here... 1 run via API, 1 via browser). Note survives restart: fixed. Reset not tested (it restarts the backend through dev.sh, which I did not use).
+
+### Problems
+- **Lane B (demo blocker for must-have 4):** no Entire-Checkpoint trailer on Lane B commits.
+- **Lane B (minor):** with empty memory /ask and /class say only "Memory lookup failed. Please try again."; a clearer "Memory is empty, load the sample data" would show the load-bearing moment better on screen.
+- **Lane B:** loading data is a separate manual step (`memory_app.py load`, about 100 s). Confirm the demo machine has memory loaded before judges arrive.
+- **Snyk:** 17 Python findings via cognee (2 critical, 5 high); my repo-wide code and web scans are clean.
+- **Walter:** RULES.md freeze line still says 3:15.

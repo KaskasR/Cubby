@@ -4,6 +4,8 @@ Only Lane A writes this file.
 
 ## Decisions
 
+- Class at a glance (3:30): average-by-skill bars (lowest first, test selector, hover "N of 6 below 5", click for the student list) and a students-by-skills heatmap on My class, from the team's Teacher Dashboard Ideas doc items 1-2. Built from the six /students/{id} recalls; averages and levels counted in plain code (6-8 Strong, 5 Shaky, 4 or below Gap). Clicking a score opens that student's own test paper in the source viewer (ticks per skill; memory has per-skill counts, not the questions, and the panel says so). Items 3-6 of the doc (action cards, plan comparison, slope chart, timeline, skill graph) cut for the 3:45 freeze: pitch "what's next".
+
 - Source viewer (3:25): every source chip opens the original sample file in a dialog, scrolled to and highlighting the cited test/note. Served by a read-only Next route `web/app/api/source/route.ts` with a fixed whitelist (student_tests, teacher_notes, skill_map, syllabus, exam, build_history → data/checkpoint_*.md); anything else returns 404, so no path from the browser reaches other files. It shows the file, not an answer: answers still come only from Cognee. teaching_results (approvals) has no file, so it says so.
 
 - Moved `shadcn` to devDependencies (it's only needed at build time for its stylesheet). That cleared the 2 high and 1 medium findings it pulled in (diff, open, picomatch).
