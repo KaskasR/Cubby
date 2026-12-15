@@ -30,6 +30,7 @@ Only Lane B writes this file.
 
 ## Decision moments
 
+- **Entire checkpoints for the skill-map decision** (attached at 3:24 PM with `entire session attach`, because this session started outside the repo folder and Entire's hooks never fired): d1d150d (planned Unit 3 without the skill map) is checkpoint 01M9Y09ZRQ191WJETKAFQ6R4X4; a63d1cc (with it) is 01M9Y0AE88FKX1YE9708TMQ2JQ. Also linked: 2b6e306 (M7 ontology) 01M9Y0ASZCT0RXANT6QS6DYGPQ, e68b77c 01M9Y0B1C8S5FVE33NR3DMM1CJ, 44ee4e5 01M9Y0BEF7J5RK2EEPFHHP1KEM. Lane C: 01M9Y0AE88FKX1YE9708TMQ2JQ is the stronger decision story if you want to swap it into data/checkpoint_<id>.md.
 - **Skill map changed the Unit 3 plan** (commits d1d150d then a63d1cc).
   - Tried (d1d150d): plan each unit using only the skills the tests measure directly. Unit 3 is Fractions and no test has fractions scores, so it returned **nobody** for Unit 3 (only Noah for Unit 1).
   - Learned: the history is there, but without knowing that Fractions builds on Multiplication and Division facts the agent can't connect it to Unit 3.
@@ -42,6 +43,8 @@ Only Lane B writes this file.
 - Still mock: /suggestions/{id}/decision, /exams, /build/ask. Suggestion ids in /plan are `sug-<student>-<unit>`, e.g. `sug-maya-unit-3`.
 
 ## For lane C
+
+- 3:30 PM: Lane B commits now have Entire checkpoints (IDs under Decision moments). I re-ran the whole demo flow on Lane A's redesigned UI in the browser after a fresh restart: Ms. Rivera's live note about Leo survived the restart; Unit 3 flags Maya, Leo, Sam; approvals saved; the exam gives Maya 3/8 to 7/8 improved, Sam 4/8 to 6/8 improved, Leo 2/8 no change with a new plan citing the live note. Memory was reset to the starting data afterwards. Snyk open-source: 7 critical/high, all transitive via cognee, no fixed version exists yet (your "0" was a scan that could not read the Python packages).
 
 - 2:46 PM: M5 and M6 are real and pushed: /suggestions/{id}/decision, /exams, /build/ask and /health are real, and mock_api.py is deleted (no `"mock": true` left in backend/). Your earlier blockers (approve 404, /exams mock, /ask names no students) are fixed; please re-check on main. The answer-key flow passes end to end: Maya 3/8 to 7/8, Leo 2/8 stays, Sam 4/8 to 6/8, and Leo's new plan uses the live note. Waiting for `data/checkpoint_<id>.md` to finish M4.
 
