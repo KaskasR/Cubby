@@ -5,15 +5,18 @@
 
 Run from the repo root:  .venv/bin/uvicorn main:app --app-dir backend --port 8000
 """
+import asyncio
 import logging
 import os
+import signal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from ask_service import ask as ask_question, known_sources
 from mock_api import router as mock_router
+import memory
 
 logger = logging.getLogger("cubby")
 
@@ -28,7 +31,6 @@ app.add_middleware(
 )
 
 # MOCK routes for the rest of the contract (PLAN.md section 4). Lane B replaces them one by one.
-app.include_router(mock_router)
 
 
 class AskRequest(BaseModel):
@@ -76,3 +78,71 @@ async def ask(req: AskRequest) -> AskResponse:
     if not result:
         raise HTTPException(status_code=404, detail="Nothing in memory answers that yet. Load the sample data first.")
     return AskResponse(**result)
+
+
+class NoteIn(BaseModel):
+    teacher_id: str = Field(..., pattern="^(rivera|chen)$")
+    student_id: str = Field(..., min_length=1, max_length=40)
+    text: str = Field(..., min_length=1, max_length=1000)
+
+
+@app.post("/notes", status_code=201)
+async def add_note(body: NoteIn) -> dict:
+    """Save a teacher's note into the teacher_notes dataset in Cognee (takes ~15-60 s)."""
+    try:
+        note = await memory.add_note(body.teacher_id, body.student_id.lower(), body.text)
+    except Exception:
+        logger.exception("Saving note failed")
+        raise HTTPException(status_code=502, detail="We couldn't save that note. Please try again.")
+    return {"note": note, "mock": False}
+
+
+@app.get("/students/{student_id}")
+async def student(student_id: str, memory_on: bool = Query(True, alias="memory")) -> dict:
+    if not memory_on:
+        return {"student": {"id": student_id, "name": student_id.capitalize()}, "tests": [], "skills": [],
+                "strengths": [], "helped_before": [], "try_next": None, "notes": [],
+                "memory": {"enabled": False, "lookups": 0}, "mock": False}
+    try:
+        page = await memory.student_page(student_id.lower())
+    except Exception:
+        logger.exception("Student page failed")
+        raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
+    if page is None:
+        raise HTTPException(status_code=404, detail="We don't know that student yet.")
+    lookups = page.pop("lookups")
+    return {**page, "try_next": None, "memory": {"enabled": True, "lookups": lookups}, "mock": False}
+
+
+@app.post("/reset")
+async def reset() -> dict:
+    """Restore the pre-demo memory. The backend stops, ./dev.sh restores the saved snapshot and starts it again."""
+    from cognee_setup import REPO_ROOT
+
+    if not (REPO_ROOT / ".snapshots").exists():
+        raise HTTPException(status_code=409, detail="No saved memory to restore yet.")
+    (REPO_ROOT / ".reset-requested").write_text("reset")
+    asyncio.get_running_loop().call_later(0.5, os.kill, os.getpid(), signal.SIGINT)
+    return {"status": "ok", "mock": False}
+
+
+@app.get("/teachers")
+def teachers() -> dict:
+    return {"teachers": [{"id": k, "name": n, "grade": g} for k, (n, g) in memory.TEACHERS.items()], "mock": False}
+
+
+@app.get("/class")
+async def class_roster(memory_on: bool = Query(True, alias="memory")) -> dict:
+    if not memory_on:
+        return {"class_name": "Room 4", "students": [], "memory": {"enabled": False, "lookups": 0}, "mock": False}
+    lk = memory.Lookups()
+    try:
+        students = memory.roster(memory.parse_tests(await memory.chunks("student_tests", "students", lk)))
+    except Exception:
+        logger.exception("Class roster failed")
+        raise HTTPException(status_code=502, detail="Memory lookup failed. Please try again.")
+    return {"class_name": "Room 4", "students": students, "memory": {"enabled": True, "lookups": lk.count}, "mock": False}
+
+
+# Contract routes that aren't real yet are still mocks (registered last so real routes win).
+app.include_router(mock_router)
