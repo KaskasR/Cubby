@@ -126,3 +126,11 @@ Waiting for the skill-map commit (Lane B M3) as the stronger "decision story".
 
 - No API keys, passwords or tokens found.
 - Heads-up: checkpoint headers show a teammate's full name and personal email, and transcripts contain local paths like /Users/<name>/Desktop/cubby. These are public. Not a secret, but private-ish; decide if that is OK.
+
+## Pass 7 (2026-12-15 ~3:20 PM, main @ e4a65fa)
+
+Only new product change since pass 6: Lane B e68b77c (/build/ask lists only real checkpoint text as sources, 404 when nothing is loaded). Snyk code 0, open-source 0 (MCP; Lane B's earlier scan listed 7 critical/high transitive Cognee issues).
+
+- Blocker (Lane B): Lane B's commits (e68b77c, f16d87d, 5037c9d, 2b6e306, 1c0b3e4, ed712a7) still carry no Entire-Checkpoint trailer.
+- Blocker (Walter): still no LLM key in my .env, so no live run of the demo script, restart check, empty-dataset check or fixed-bug re-checks.
+- RULES.md freeze line still says 3:15; waiting on Walter.
