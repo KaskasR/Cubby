@@ -21,8 +21,10 @@ os.environ.setdefault("ONTOLOGY_FILE_PATH", str(DATA_DIR / "skill_ontology.owl")
 
 import cognee  # noqa: E402  (must come after .env is loaded)
 
-cognee.config.system_root_directory(str(REPO_ROOT / ".cognee_system"))
-cognee.config.data_root_directory(str(REPO_ROOT / ".data_storage"))
+# Memory lives in the repo root by default. CUBBY_STORE_DIR points it somewhere else (used to test an empty memory).
+STORE_DIR = Path(os.getenv("CUBBY_STORE_DIR", str(REPO_ROOT)))
+cognee.config.system_root_directory(str(STORE_DIR / ".cognee_system"))
+cognee.config.data_root_directory(str(STORE_DIR / ".data_storage"))
 
 
 def dataset_name_for(path: Path) -> str:
