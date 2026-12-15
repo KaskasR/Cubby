@@ -51,11 +51,11 @@ export function TopBar() {
         </Link>
 
         {/* Only the nav reads the URL, so only it sits in a Suspense boundary (Next 16 rule); the switches hydrate normally. */}
-        <Suspense fallback={<div className="hidden flex-1 lg:block" />}>
+        <Suspense fallback={<div className="order-last h-11 w-full xl:order-none xl:w-auto xl:flex-1" />}>
           <NavPills />
         </Suspense>
 
-        <div className="ml-auto flex flex-wrap items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex flex-wrap items-center gap-2 xl:ml-0">
           <div role="group" aria-label="Who is using Cubby" className="flex rounded-xl bg-card p-1 shadow-[var(--shadow-card)]">
             {TEACHERS.map((t) => (
               <button
@@ -68,7 +68,7 @@ export function TopBar() {
                   teacher === t.id && "bg-primary text-primary-foreground",
                 )}
               >
-                {t.name}
+                <span className="whitespace-nowrap">{t.name}</span>
               </button>
             ))}
           </div>
@@ -127,19 +127,23 @@ function NavPills() {
   const NAV = [
     { href: "/", label: "My class", active: path === "/" },
     { href: "/#plan-title", label: "Plan", active: false },
-    { href: "/students/maya", label: "Students", active: path.startsWith("/students") },
+    { href: "/#class-title", label: "Students", active: path.startsWith("/students") },
     { href: "/#exam-title", label: "Did it help?", active: false },
     { href: "/#build-title", label: "How it was built", active: false },
   ];
   return (
-    <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+    <nav aria-label="Main" className="order-last -mx-1 flex w-full items-center gap-0.5 overflow-x-auto px-1 xl:order-none xl:mx-0 xl:w-auto xl:flex-1 xl:justify-center xl:overflow-visible">
       {NAV.map((n) => (
         <Link
           key={n.label}
           href={n.href}
+          onClick={() => {
+            // Opening a collapsed section: the build box is a <details>.
+            if (n.href === "/#build-title") requestAnimationFrame(() => document.getElementById("build-title")?.closest("details")?.setAttribute("open", ""));
+          }}
           aria-current={n.active ? "page" : undefined}
           className={cn(
-            "flex min-h-11 items-center rounded-xl px-4 text-[15px] font-medium text-foreground/80 transition-colors duration-150 hover:text-foreground",
+            "flex min-h-11 items-center whitespace-nowrap rounded-xl px-3.5 text-[15px] font-medium text-foreground/80 transition-colors duration-150 hover:text-foreground",
             n.active && "bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_oklch(0_0_0/45%)] hover:text-primary-foreground",
           )}
         >

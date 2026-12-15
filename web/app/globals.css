@@ -170,11 +170,15 @@
 @layer base {
   h1, h2, h3 { letter-spacing: -0.02em; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  /* Menu links jump to sections; keep the heading clear of the sticky bar. */
+  [id] { scroll-margin-top: 6.5rem; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
   .eyebrow { @apply text-[13px] font-medium text-muted-foreground; }
-  .surface { @apply rounded-[1.75rem] border border-white/70 bg-card; box-shadow: var(--shadow-card); }
+  .surface { @apply rounded-3xl border border-white/70 bg-card; box-shadow: var(--shadow-card); }
   .atmosphere { background: var(--background); }
   .lift { transition: transform 180ms var(--ease-out-soft), box-shadow 180ms var(--ease-out-soft); }
   .lift:hover { transform: translateY(-1px); box-shadow: var(--shadow-raised); }
