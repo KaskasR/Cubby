@@ -124,4 +124,26 @@ Your session can run for hours, and Claude Code compacts the conversation automa
 - Don't build login or auth. Hackathon priorities: a demo path that works end to end beats extra features. A fresh-start memory moment that works beats a pretty UI.
 
 ## Commands
-Claude: fill this in after scaffolding, with the commands to start the backend, start the web app, start both, run the Cognee success check, build and lint.
+Run all of these from the repo root (Mac/Linux).
+
+**First-time setup** (Python 3.11 via `uv`, Node 20+):
+- `uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r backend/requirements.txt`
+- `cp .env.example .env`, then open `.env` in a text editor and paste the key there (never in chat)
+- `cd web && npm install`
+
+**Run**
+- Start both: `./dev.sh` (backend on http://localhost:8000, web on http://localhost:3000; Ctrl+C stops both)
+- Backend only: `.venv/bin/uvicorn main:app --app-dir backend --port 8000`
+- Web only: `cd web && npm run dev`
+- Health check: `curl localhost:8000/health`
+- Ask: `curl -X POST localhost:8000/ask -H 'Content-Type: application/json' -d '{"question":"What caused the incident?"}'`
+
+**Cognee success check** (load, then ask in a fresh process)
+- Load: `.venv/bin/python backend/memory_app.py load` (one dataset per file in `data/`)
+- Ask: `.venv/bin/python backend/memory_app.py ask "What caused the incident and which ticket is related?"`
+- Memory lives in `.cognee_system/` and `.data_storage/` at the repo root (gitignored). Set in `backend/cognee_setup.py`.
+
+**Build and lint**
+- Web build: `cd web && npm run build`
+- Web lint: `cd web && npm run lint`
+- Backend import check: `.venv/bin/python -c "import sys; sys.path.insert(0, 'backend'); import main"`
