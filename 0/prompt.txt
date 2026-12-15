@@ -1,0 +1,30 @@
+<pasted_content id="374c">
+ead CLAUDE.md, SPEC.md, IDEA.md, RULES.md and SPONSORS.md. The project is already scaffolded (see the Commands section). Write PLAN.md with the sections CLAUDE.md lists:
+
+* Foundation: keep the scaffold's stack unless the idea really needs a change; if so, log why.
+* Milestones, in order, sized to finish before the 3:15 freeze:
+   * M1 (within about 45 minutes): our two real sources load as separate Cognee datasets, and the demo question is answered through the UI from a runtime recall, with its source shown.
+   * Early milestone: the fresh-start moment works after a backend restart.
+   * Late milestone: the checkpoint excerpt Lane C writes (data/checkpoint_<id>.md) gets loaded as its own dataset.
+* Lanes:
+   * A = web/
+   * B = backend/ and data/, except data/checkpoint_*.md
+   * C = quality & demo: owns tests/, docs/, README.md, RULES.md, SPONSORS.md and data/checkpoint_*.md, and never edits product code.
+* 
+* Say exactly which files each lane owns.
+* Contract: the exact HTTP API between web and backend, so both can build in parallel against mocks.
+* An empty "Proposed contract changes" section.
+
+
+Then put mocks for both sides of the contract in place, check that the app starts, commit and push. Tell me in one line when the plan is ready, so I can tell my teammates.
+</pasted_content id="374c">
+
+---
+
+<task-notification>
+<task-id>byi1kissx</task-id>
+<tool-use-id>toolu_01HpfZ1S5saryoRmkKpGYVtv</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-kasrarategh-Desktop-cubby/15681920-ae3c-44ac-a1d3-84e958504a48/tasks/byi1kissx.output</output-file>
+<status>failed</status>
+<summary>Background command "Start backend and web together with the one command" failed with exit code 144</summary>
+</task-notification>
