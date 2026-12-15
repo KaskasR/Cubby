@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xml:base="http://cubby.example/skills#" xmlns="http://cubby.example/skills#">
+  <owl:Ontology rdf:about="http://cubby.example/skills"><rdfs:comment>Which math skills build on which (sample data, from data/skill_map.md).</rdfs:comment></owl:Ontology>
+  <owl:Class rdf:about="#MathSkill"><rdfs:label>Math skill</rdfs:label></owl:Class>
+  <owl:ObjectProperty rdf:about="#buildsOn"><rdfs:label>builds on</rdfs:label><rdfs:domain rdf:resource="#MathSkill"/><rdfs:range rdf:resource="#MathSkill"/></owl:ObjectProperty>
+  <owl:Class rdf:about="#AdditionSubtraction"><rdfs:label>Addition &amp; subtraction</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#PlaceValue"><rdfs:label>Place value</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#MultiplicationFacts"><rdfs:label>Multiplication facts</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#DivisionFacts"><rdfs:label>Division facts</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#Shapes"><rdfs:label>Shapes</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#Measurement"><rdfs:label>Measurement</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#Rounding"><rdfs:label>Rounding</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#MultiDigitAdditionSubtraction"><rdfs:label>Multi-digit addition &amp; subtraction</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#Fractions"><rdfs:label>Fractions</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#Angles"><rdfs:label>Angles</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#AreaPerimeter"><rdfs:label>Area and perimeter</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <owl:Class rdf:about="#Decimals"><rdfs:label>Decimals</rdfs:label><rdfs:subClassOf rdf:resource="#MathSkill"/></owl:Class>
+  <rdf:Description rdf:about="#PlaceValue"><buildsOn rdf:resource="#AdditionSubtraction"/></rdf:Description>
+  <rdf:Description rdf:about="#MultiplicationFacts"><buildsOn rdf:resource="#AdditionSubtraction"/></rdf:Description>
+  <rdf:Description rdf:about="#DivisionFacts"><buildsOn rdf:resource="#MultiplicationFacts"/></rdf:Description>
+  <rdf:Description rdf:about="#Measurement"><buildsOn rdf:resource="#AdditionSubtraction"/></rdf:Description>
+  <rdf:Description rdf:about="#Rounding"><buildsOn rdf:resource="#PlaceValue"/></rdf:Description>
+  <rdf:Description rdf:about="#MultiDigitAdditionSubtraction"><buildsOn rdf:resource="#PlaceValue"/></rdf:Description>
+  <rdf:Description rdf:about="#MultiDigitAdditionSubtraction"><buildsOn rdf:resource="#AdditionSubtraction"/></rdf:Description>
+  <rdf:Description rdf:about="#Fractions"><buildsOn rdf:resource="#MultiplicationFacts"/></rdf:Description>
+  <rdf:Description rdf:about="#Fractions"><buildsOn rdf:resource="#DivisionFacts"/></rdf:Description>
+  <rdf:Description rdf:about="#Angles"><buildsOn rdf:resource="#Shapes"/></rdf:Description>
+  <rdf:Description rdf:about="#AreaPerimeter"><buildsOn rdf:resource="#MultiplicationFacts"/></rdf:Description>
+  <rdf:Description rdf:about="#AreaPerimeter"><buildsOn rdf:resource="#Measurement"/></rdf:Description>
+  <rdf:Description rdf:about="#Decimals"><buildsOn rdf:resource="#Fractions"/></rdf:Description>
+  <rdf:Description rdf:about="#Decimals"><buildsOn rdf:resource="#PlaceValue"/></rdf:Description>
+</rdf:RDF>
