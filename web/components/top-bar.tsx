@@ -20,6 +20,17 @@ export function TopBar() {
     setResetError(null);
     try {
       await api.reset();
+      // The backend restarts to restore its snapshot (~15 s). Wait until it answers again.
+      const deadline = Date.now() + 90_000;
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 2000));
+        try {
+          await api.health();
+          break;
+        } catch {
+          if (Date.now() > deadline) throw new Error("Cubby is taking a while to come back. Refresh the page in a moment.");
+        }
+      }
       afterReset();
       setConfirming(false);
     } catch (e) {
@@ -88,7 +99,7 @@ export function TopBar() {
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground">Back to the starting data?</span>
               <Button size="sm" variant="destructive" className="min-h-9" onClick={reset} disabled={resetting}>
-                {resetting ? "Resetting…" : "Reset"}
+                {resetting ? "Restoring memory…" : "Reset"}
               </Button>
               <Button size="sm" variant="ghost" className="min-h-9" onClick={() => setConfirming(false)} disabled={resetting}>
                 Cancel

@@ -8,6 +8,7 @@ Only Lane A writes this file.
 
 - Shared UI state (teacher, memory switch, last plan/exam, reset counter) lives in one React context, `web/lib/app-state.tsx`. Teacher and memory switch are kept in localStorage (UI preferences only, no student data).
 - Memory off = the web makes no Cognee call for Ask and the build box (shows 0 lookups); for /plan, /students and /exams it passes `memory=false` so the backend returns generic/empty answers.
+- Reset waits for `/health` after POST /reset (Lane B's reset restarts the backend, ~15 s) before reloading screens, so nothing errors mid-restart.
 - Every screen shows a "Mock data" badge whenever a response has `mock: true`, so mocks can't hide on the demo path.
 - Student page split into a server `page.tsx` with `<Suspense>` + client `components/student-view.tsx`: Next 16 refuses `useParams()` outside Suspense.
 
@@ -30,7 +31,7 @@ Only Lane A writes this file.
 From PLAN.md section 2. Tick each with its evidence.
 
 - [x] M1 (2:55): indigo design tokens, top bar (teacher switch, memory switch with lookups, Reset), Ask Cubby box showing answer + source from POST /ask. **Done 2:27.** Evidence: after a full backend restart, Ask showed real Cognee recall from skill_map, student_tests and teacher_notes, each with its dataset and file ("Leo does better working with a partner… Flash cards frustrated him"; "4/8 in fall to 2/8 in spring"). Memory off: 0 lookups, no Cognee call. Snyk web code + open source: 0 issues. Build and lint pass. Open on Lane B: the top answer is memory[0], and the fractions question names no students (reported under For lane B).
-- [ ] M2 (3:05): quick note box; student page shell with real notes (author, date)
+- [x] M2 (3:05): quick note box; student page shell with real notes (author, date). **Done 2:32.** Evidence (screenshots in chat): as Ms. Rivera saved "Leo loves basketball. Counting baskets in groups of 3 clicked today." (real, no mock badge) → stopped and restarted ./dev.sh → switched to Mr. Chen → Leo's page lists the note "Ms. Rivera · 2026-12-15" under Notes and What's helped before, plus the real skills grid. Reset → button shows "Restoring memory…", waits for /health, page reloads, the note is gone. Phone width: no sideways scroll (375 = 375). Snyk web: 0 issues. Build + lint pass.
 - [ ] M3 (3:15): My class: syllabus upload, unit rows with sources, generic advice when memory is off. UI built and clicked through against mocks at 2:23 (Unit 1 Noah, Unit 3 Maya/Leo/Sam with sources + Approve; memory off = generic advice, 0 lookups). Waiting on Lane B's real POST /plan.
 - [ ] M4 (stretch): How was this built? box
 - [ ] M5 (3:30): student page real: skills grid, strengths, what's helped, Try this next with Approve
