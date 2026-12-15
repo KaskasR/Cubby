@@ -1,0 +1,14 @@
+/loop 30m You are Lane C, quality & demo. Following CLAUDE.md, do one full quality pass on the latest main:
+1. Sync.
+2. Run the app and click through SPEC.md's whole demo script and every acceptance criterion, with screenshots.
+3. Guard the five must-haves:
+   - Fresh start: restart the backend, start a new conversation, and check the demo answer still comes from memory.
+   - Load-bearing: with an empty or fresh dataset, the agent can't answer.
+   - No hard-coded answers.
+   - Two sources loaded as separate datasets.
+4. Re-check every bug the builders marked as fixed.
+5. Run a Snyk code and open-source scan of the whole repo.
+6. Read `entire checkpoint explain --full` for checkpoints since your last pass. Flag anything secret or private to me immediately, and update your shortlist of decision-checkpoint candidates.
+7. File every problem under the owning lane's section in notes/lane-c.md, demo blockers first. Update the README draft and push.
+
+Then tell me in 5 lines what's broken, who owns it, whether all five must-haves pass, and our estimated Snyk score.
