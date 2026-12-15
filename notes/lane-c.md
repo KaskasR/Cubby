@@ -153,3 +153,14 @@ To reproduce: snyk_sca_scan with path backend, command .venv/bin/python, file re
 
 ### Not done
 No live run (no LLM key in my checkout); RULES.md freeze line still 3:15 (waiting on Walter).
+
+## Pass 9 (2026-12-15 3:35 PM, main @ 6017bd8; freeze 3:45)
+
+New: Lane A class-at-a-glance heatmap and student test papers (fc5b906, checkpoint 01M9Y0N6406HC8S460WFHTK8A4); Lane B small commits. Web build and lint pass. Snyk code 0. Snyk web open-source 0. Snyk Python (backend/requirements.txt with .venv): still the same 17 (2 critical, 5 high, 9 medium, 1 low), all via cognee 1.6.13, no patch published for the critical/high ones.
+
+### Demo blockers
+- (Lane B) Lane B's commits still carry no Entire-Checkpoint trailer (0 of 27+ in the last 2 hours). Fix before the freeze or the decision story and must-have 4 rest on Lane A's checkpoints only.
+- (Walter) No LLM key in my .env, so I still have not run the demo script, restart check, empty-dataset check or fixed-bug re-checks. With the freeze at 3:45 this is the last chance for a live pass.
+
+### Lane C
+- RULES.md freeze line still says 3:15; waiting on Walter.
