@@ -68,3 +68,5 @@ From PLAN.md section 2. Tick each with its evidence.
 - [ ] M2 (3:05): POST /notes real; GET /students/{id} real notes; POST /reset real; note survives a backend restart
 - [ ] M3 (3:15): POST /plan real with the memory switch (commit without the skill map first, then with it: decision story)
 - [ ] M4 (3:15): load data/checkpoint_<id>.md as build_history; stretch POST /build/ask
+
+- 3:41 PM Entire check: made a small commit to see whether it gets an Entire-Checkpoint trailer (result below).
