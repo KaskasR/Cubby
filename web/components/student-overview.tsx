@@ -2,6 +2,7 @@
 
 import { Sparkles, TrendingDown, TrendingUp } from "lucide-react";
 
+import { Tip } from "@/components/memory-ui";
 import type { StudentPage } from "@/lib/contract";
 
 /**
@@ -46,7 +47,7 @@ export function StudentOverview({ data }: { data: StudentPage }) {
     <section className="surface grid gap-6 p-6 lg:grid-cols-[1.1fr_1fr]" aria-labelledby="overview-title">
       <div className="space-y-5">
         <h2 id="overview-title" className="text-[17px] font-semibold">Child overview</h2>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Fact label="Tests remembered" value={data.tests.length} sub={latestTest ? `latest ${latestTest.date}` : "none yet"} />
           <Fact label="Gaps now" value={gaps} sub={weakest ? `biggest: ${weakest.row.skill.name}` : "—"} tone={gaps ? "gap" : undefined} />
           <Fact label="Notes" value={data.notes.length} sub={`${new Set(data.notes.map((n) => n.author)).size} teacher(s)`} />
@@ -81,7 +82,7 @@ export function StudentOverview({ data }: { data: StudentPage }) {
           <Sparkles className="size-4 text-blue" aria-hidden />
           <h3 className="text-[15px] font-semibold">How {data.student.name} learns</h3>
         </div>
-        <p className="mt-1 text-xs text-muted-foreground">Read from what past teachers wrote. Hover a cue to see the note.</p>
+        <p className="mt-1 text-xs text-muted-foreground">Read from what past teachers wrote. Hover a cue to see the note it came from.</p>
         {cues.length === 0 ? (
           <p className="mt-4 text-sm text-muted-foreground">No teacher notes about how {data.student.name} learns yet.</p>
         ) : (
@@ -89,10 +90,14 @@ export function StudentOverview({ data }: { data: StudentPage }) {
             {cues.map((c) => (
               <li
                 key={c.label}
-                title={`“${c.from!.text}” (${c.from!.by})`}
-                className="rounded-full border border-white bg-card px-3 py-1.5 text-[13px] font-medium shadow-[var(--shadow-card)]"
+                tabIndex={0}
+                className="group/tip relative cursor-default rounded-full border border-white bg-card px-3 py-1.5 text-[13px] font-medium shadow-[var(--shadow-card)] outline-none"
               >
                 {c.label}
+                <Tip>
+                  “{c.from!.text}”
+                  <span className="mt-1.5 block text-xs text-muted-foreground">{c.from!.by}</span>
+                </Tip>
               </li>
             ))}
           </ul>
@@ -104,10 +109,10 @@ export function StudentOverview({ data }: { data: StudentPage }) {
 
 function Fact({ label, value, sub, tone }: { label: string; value: number; sub: string; tone?: "gap" }) {
   return (
-    <div className="rounded-2xl bg-background/70 p-3">
+    <div className="min-w-0 rounded-xl bg-background/70 px-4 py-3.5">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className={`display mt-1 text-[34px] leading-none tabular-nums ${tone === "gap" ? "text-level-gap" : ""}`}>{value}</p>
-      <p className="mt-1 truncate text-[11px] text-muted-foreground">{sub}</p>
+      <p className="mt-1.5 text-xs leading-snug text-muted-foreground">{sub}</p>
     </div>
   );
 }

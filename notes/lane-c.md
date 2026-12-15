@@ -134,3 +134,22 @@ Only new product change since pass 6: Lane B e68b77c (/build/ask lists only real
 - Blocker (Lane B): Lane B's commits (e68b77c, f16d87d, 5037c9d, 2b6e306, 1c0b3e4, ed712a7) still carry no Entire-Checkpoint trailer.
 - Blocker (Walter): still no LLM key in my .env, so no live run of the demo script, restart check, empty-dataset check or fixed-bug re-checks.
 - RULES.md freeze line still says 3:15; waiting on Walter.
+
+## Pass 8 (2026-12-15 ~3:35 PM, main @ cfd6cda)
+
+New: Lane A UI redesign (f6d9ec5, with checkpoint 01M9XZVEWN78EFGJSZRMC1Z3GP); Lane B more commits (still no Entire-Checkpoint trailers). Web build and lint pass.
+
+### Snyk correction (important)
+My earlier "open-source 0 issues" was WRONG. The repo-wide scan does not resolve Python dependencies. Scanning backend/requirements.txt with the project's venv gives **17 issues: 2 critical, 5 high, 9 medium, 1 low**, all transitive through cognee 1.6.13:
+- critical: orjson 3.13.0 (out-of-bounds write, heap overflow); high: orjson (wrong-factor comparison), litellm 1.113.5 x3 (session expiry, authz bypass, weak auth), httpx 0.29.0 (data amplification).
+- medium/low: litellm x3, orjson, httpx, pyyaml, gunicorn (fix 27.0.0, not used by us), pillow, setuptools, loguru.
+- Matches Lane B's earlier numbers (7 critical/high). No patched versions are published for the critical/high ones.
+Snyk code scan (our own code): 0 issues. Web open-source scan: 0.
+To reproduce: snyk_sca_scan with path backend, command .venv/bin/python, file requirements.txt.
+
+### Lane B
+- Still no Entire-Checkpoint trailer on Lane B commits.
+- Please check litellm advisories (are the three high ones proxy-server only?) and write the finding in your notes; I will put the wording in the README.
+
+### Not done
+No live run (no LLM key in my checkout); RULES.md freeze line still 3:15 (waiting on Walter).

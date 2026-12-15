@@ -4,6 +4,7 @@ import { AlertCircle, BookOpen, Bot, FileText, GitCommitHorizontal, Map, Message
 
 import { Button } from "@/components/ui/button";
 import type { AgentName, Level, Score, Source } from "@/lib/contract";
+import { useOpenSource } from "@/components/source-viewer";
 import { cn } from "@/lib/utils";
 
 const KIND_ICON = {
@@ -16,22 +17,41 @@ const KIND_ICON = {
   checkpoint: GitCommitHorizontal,
 } as const;
 
-/** One remembered source: which test or note, from which dataset. */
-export function SourceChip({ source }: { source: Source }) {
-  const Icon = KIND_ICON[source.kind] ?? FileText;
-  const meta = [source.author && !source.label.includes(source.author) ? source.author : null, source.date]
-    .filter(Boolean)
-    .join(" · ");
+/** A clean hover card: appears instantly on hover or keyboard focus. Wrap the trigger in an element with the `group/tip` class. */
+export function Tip({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <span
-      className="inline-flex max-w-full items-center gap-1.5 rounded-md border bg-secondary/60 px-2 py-1 text-xs text-secondary-foreground"
-      title={source.excerpt ? `“${source.excerpt}”` : undefined}
+      role="tooltip"
+      className={cn(
+        "pointer-events-none invisible absolute left-0 top-full z-40 mt-2 w-max max-w-[20rem] translate-y-1 rounded-xl border border-white bg-card px-3 py-2.5 text-left text-[13px] font-normal leading-snug text-foreground opacity-0 shadow-[var(--shadow-raised)] transition-[opacity,transform] duration-100 group-hover/tip:visible group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-visible/tip:visible group-focus-visible/tip:translate-y-0 group-focus-visible/tip:opacity-100",
+        className,
+      )}
     >
-      <Icon className="size-3.5 shrink-0 text-primary" aria-hidden />
-      <span className="truncate font-medium">{source.label}</span>
-      {meta && <span className="shrink-0 text-muted-foreground">{meta}</span>}
-      <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{source.dataset}</span>
+      {children}
     </span>
+  );
+}
+
+/** One remembered source: which test or note, from which dataset. Click to open the real file. */
+export function SourceChip({ source }: { source: Source }) {
+  const open = useOpenSource();
+  const Icon = KIND_ICON[source.kind] ?? FileText;
+  const meta = [source.author && !source.label.includes(source.author) ? source.author : null, source.date].filter(Boolean).join(" · ");
+  return (
+    <button
+      type="button"
+      onClick={() => open(source)}
+      className="group/tip relative inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-left text-xs text-secondary-foreground transition-colors duration-150 hover:border-blue/40 hover:bg-accent/50"
+    >
+      <Icon className="size-3.5 shrink-0 text-blue" aria-hidden />
+      <span className="font-medium">{source.label}</span>
+      {meta && <span className="whitespace-nowrap text-muted-foreground">{meta}</span>}
+      <span className="whitespace-nowrap font-mono text-[10px] text-muted-foreground">{source.dataset}</span>
+      <Tip>
+        {source.excerpt ? <>“{source.excerpt}”<br /></> : null}
+        <span className="text-xs text-blue">Click to open the file</span>
+      </Tip>
+    </button>
   );
 }
 
