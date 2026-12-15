@@ -20,12 +20,18 @@ Only Lane B writes this file.
 
 ## Decision moments
 
+- **Skill map changed the Unit 3 plan** (commits d1d150d then a63d1cc).
+  - Tried (d1d150d): plan each unit using only the skills the tests measure directly. Unit 3 is Fractions and no test has fractions scores, so it returned **nobody** for Unit 3 (only Noah for Unit 1).
+  - Learned: the history is there, but without knowing that Fractions builds on Multiplication and Division facts the agent can't connect it to Unit 3.
+  - Changed (a63d1cc): recall the skill map from Cognee, match each unit to the new skill it teaches, and check the skills it builds on. Unit 3 now flags Maya (3/8, 3/8), Leo (2/8, 2/8) and Sam (4/8, 4/8), each with a reason and sources; Unit 4 correctly flags nobody.
+
 ## For lane A
 
 ## For lane C
 
 ## Milestones
 
+- [x] M3 (done 2:35 PM): POST /plan real. Evidence in the browser as Mr. Chen: memory off gives 3 generic tips, 0 lookups, no student names; memory on gives Unit 3 = Maya, Leo, Sam with reasons, sources (test, skill map, note) and a suggestion each; Unit 4 = nobody; matches docs/answer-key.md for all 5 units; same result after a backend restart. Snyk code scan 0 issues. The syllabus is also saved to Cognee as its own `syllabus` dataset.
 - [x] M2 (done 2:30 PM): Evidence: as Ms. Rivera I saved "Leo loves basketball..." in the app (POST /notes 201, saved into teacher_notes); after a backend restart, as Mr. Chen, Leo's page showed it with "Ms. Rivera · 2026-12-15". POST /reset restored the 2 original Leo notes (~15 s). Snyk code scan clean (one Low sha1 finding changed to sha256).
 - [x] M1 (done 2:4x PM): data loaded as student_tests, teacher_notes, skill_map; POST /ask real. Evidence: in the browser the answer names Maya, Leo, Sam (division scores 3/8, 2/8, 4/8) with sources skill_map, student_tests, teacher_notes; same answer after a backend restart.
 
