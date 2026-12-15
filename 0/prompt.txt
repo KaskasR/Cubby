@@ -1,0 +1,21 @@
+Yes, open PR
+
+---
+
+<pasted_content id="374c">
+Now set up everything that doesn't depend on our idea. I'm not technical: do every step yourself, and only stop when I need to log in, click something or paste a key, then tell me exactly what to do. This repo is public and Entire publishes our transcripts: never ask me to paste a key into this chat, and never print one.
+
+1. Kit: copy these files from the folder hackathon-kit-v2 on my Desktop into this repo: CLAUDE.md, PLAYBOOK.md, RULES.md, SPEC.md, SPONSORS.md, IDEA-TEMPLATE.md and SETUP-TEAMMATE.md. Keep the repo's own README.md. Commit. Then read CLAUDE.md and RULES.md, and follow CLAUDE.md from now on.
+2. Cognee: set up Python 3.11 and a virtual environment, install Cognee and run cognee-cli demo. Create .env.example with the variable names Cognee needs (LLM_PROVIDER, LLM_API_KEY, and any others), then create .env from it with LLM_PROVIDER set to openai. Make sure .env, .venv and Cognee's storage folders are gitignored. Then open .env in a text editor for me, tell me where to paste the OpenAI key, and wait until I say I've saved it.
+3. Success check: run the Cognee success check from RULES.md. Load the two files in data/, then run the ask step in a separate, fresh process, and show me the answer. It must name details found only in the sample files.
+4. Scaffold the default foundation in CLAUDE.md:
+   * backend/: FastAPI wrapping Cognee, with a health endpoint and an ask endpoint that uses recall and returns the answer plus the source and dataset it came from.
+   * web/: a placeholder page that asks one question through the backend and shows the answer and its source.
+5. 
+6. Add one command that starts both. Open the page in the browser and check that it works.
+7. Snyk: run a code and open-source scan and fix anything critical or high. If Snyk says the folder isn't trusted yet, stop and ask me.
+8. Notes: create notes/lane-a.md, notes/lane-b.md and notes/lane-c.md. Each gets empty "Decisions" and "Decision moments" sections, plus one section per other lane. Lanes A and B also get an empty "Milestones" checklist.
+
+
+Commit after each step that works, fill in the Commands section of CLAUDE.md, push, and tell me in 3 lines what's working.
+</pasted_content id="374c">
