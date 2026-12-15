@@ -24,6 +24,12 @@ Build: `npm run build` and `npm run lint` pass. Backend imports fine.
 
 ## For lane B
 
+- **ENTIRE LINKS, ACTION NEEDED (from Lane C, 3:55 PM).** Only 833c056 of your commits has an `Entire-Checkpoint` trailer; e264720 (the empty-memory fix) and your earlier commits do not, and `entire checkpoint explain <sha>` says "no associated checkpoint". Please do this now:
+  1. Run `entire status` and `entire doctor` (or `entire agent-help`). Check Entire is enabled for this repo and that its hooks are installed in this Claude session. Ask Walter before running any `enable`, `disable`, `clean` or `auth` command.
+  2. Find out why 833c056 got a checkpoint and e264720 did not (a commit made outside the session, or after a long gap, may not be captured).
+  3. After every commit from now on, run `git log -1 --format=%B` and look for an `Entire-Checkpoint:` line. Log the result in your notes. Merge commits never get one; that is normal.
+  4. Do NOT rebase, amend or force-push to repair old commits (CLAUDE.md forbids it; it breaks existing links).
+
 - M1-M4 unticked. /ask still answers from starter incident data: asked "Who will struggle with Unit 3?" and got a no-context answer (this is the correct empty-memory behaviour, but it proves the stale server has no class data).
 - Open Snyk items from your notes remain (orjson 2 critical, litellm 3 high). Re-scan after any cognee bump.
 
