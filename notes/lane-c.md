@@ -47,6 +47,24 @@ Static: Snyk code 0, Snyk open-source 0 (MCP; Lane B's earlier scan listed 7 cri
 - RULES.md still says feature freeze 3:15. Walter asked me to undo my edit last turn, so I left it. Say the word and I will set it to 3:45.
 - No new checkpoints since pass 2 beyond Lane A's responsive fix; no secrets seen. Teammate name, personal email and local paths in public transcripts remain a privacy note.
 
+
+## Pass 4 (2026-12-15 ~3:00 PM, main @ 5504423)
+
+Progress: Lane B M1-M3 done (/plan real now), Lane A M1-M3 done. Real routes: /ask, /notes, /students, /reset, /teachers, /class, /plan. Still mock: /suggestions/{id}/decision, /exams, /build/ask.
+
+Not run live (no LLM key in my checkout; the :8000 server is from another checkout). Static: Snyk code 0, open-source 0 (MCP; Lane B's own earlier scan listed 7 critical/high transitive Cognee issues). No hard-coded student answers in backend (plan_service.py and ask_service.py derive everything from Cognee recalls and the uploaded syllabus).
+
+### Demo blockers
+- (Lane B) Approve returns 404: /suggestions/{id}/decision is still served by mock_api.py with mock ids; real ids are in plan_service.SUGGESTIONS (Lane A report 2:37). Blocks Leo's plan and the exam check. Needed for M5.
+- (Lane B) /exams still mock (M6, 3:45).
+- (Lane B) Lane A's earlier "/ask names no students" report: Lane B's 833ff26 now reads stored source text so it always names students. Re-check live pending; I cannot confirm yet.
+
+### Re-check of bugs marked fixed (live pending, key needed)
+- /ask names students (833ff26), /ask top answer from all recalls (e556fed), note survives restart and Reset (M2), /plan memory on vs off (M3).
+
+### Lane C
+- RULES.md freeze line still says 3:15 (my edit was undone at Walter's request); waiting on Walter.
+
 ## Decision moments (shortlist of candidates for build_history checkpoint)
 
 1. 01M9XWDS58R2DR86WYH335Q8DN "Yes, move to 3:45": freeze moved, exam check and Leo's new plan brought into scope.
