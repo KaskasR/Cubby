@@ -1,0 +1,14 @@
+<pasted_content id="e647">
+1. No Entire checkpoint links on Lane B's commits (the important one)
+This is most likely a setup problem on Andrew's laptop. I can't see why from here. Have Andrew paste this to his Claude session:
+Run entire status and check that Entire is enabled and the hooks are installed for this repo and for this session. Then make one small commit and check that it gets an Entire-Checkpoint trailer with git log -1 --format=%B. If it's missing, fix the setup. Don't run any enable, disable, clean or auth command without asking me first.
+If Entire still doesn't capture Lane B's work, we can still pass: Lane A's and Lane C's commits are linked, and the decision-checkpoint story already uses one of those.
+2. Empty-memory message
+Lane B's /ask and /class only say "Memory lookup failed" when memory is empty. Have Andrew paste:
+When Cognee memory is empty, make /ask and /class say "Memory is empty. Load the sample data first." instead of "Memory lookup failed". Keep the real failure message for real errors.
+3. Manual data load before the demo
+This needs no code. Before the judges arrive, run these on the demo laptop:
+.venv/bin/python backend/memory_app.py load
+
+Then restart the app with ./dev.sh, and check curl localhost:8000/health lists skill_map, student_tests and teacher_notes. The load takes about 100 seconds, so don't leave it until the last minute.
+</pasted_content id="e647">
