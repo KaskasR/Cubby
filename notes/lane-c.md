@@ -31,6 +31,22 @@ Build: `npm run build` and `npm run lint` pass. Backend imports fine.
 
 - RULES.md "Our feature freeze" needs to say 3:45 (Lane A asked). To do next pass.
 
+
+## Pass 3 (2026-12-15 ~2:50 PM, main @ b1b9cc3)
+
+Not run live: my checkout has no .env, so no LLM key. The server on :8000 belongs to another checkout (~/Desktop/cubby), so I did not test or stop it. Walter: to unblock me, run `cp .env.example .env && open -e .env`, paste the key, save.
+
+Static: Snyk code 0, Snyk open-source 0 (MCP; Lane B's earlier scan listed 7 critical/high transitive Cognee issues, so treat 0 as unconfirmed). Backend has no hard-coded answers (ask_service.py recalls per dataset, then one LLM combine). Datasets are one per data/*.md file.
+
+### Demo blockers
+- (Lane B) Lane A's 2:30 report that /ask names no students for the fractions question has no "fixed" reply from Lane B yet. Unverified.
+- (Lane B) /plan, /suggestions decision, /exams, /build/ask are still mocks (mock_api.py, 11 "mock": True). Due 3:15 / 3:45.
+- (Lane A) M2-M6 unticked; /plan UI only tested on mocks.
+
+### Lane C
+- RULES.md still says feature freeze 3:15. Walter asked me to undo my edit last turn, so I left it. Say the word and I will set it to 3:45.
+- No new checkpoints since pass 2 beyond Lane A's responsive fix; no secrets seen. Teammate name, personal email and local paths in public transcripts remain a privacy note.
+
 ## Decision moments (shortlist of candidates for build_history checkpoint)
 
 1. 01M9XWDS58R2DR86WYH335Q8DN "Yes, move to 3:45": freeze moved, exam check and Leo's new plan brought into scope.
