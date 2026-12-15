@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 from ask_service import ask as ask_question, known_sources
 from mock_api import router as mock_router
 import memory
+import exam_service
 import plan_service
 
 logger = logging.getLogger("cubby")
@@ -188,6 +189,24 @@ async def decide(suggestion_id: str, body: DecisionIn) -> dict:
     sug["status"] = status
     plan_service.save_suggestions()
     return {"suggestion": sug, "mock": False}
+
+
+@app.post("/exams")
+async def exams(file: UploadFile = File(...), memory_on: bool = Form(True, alias="memory")) -> dict:
+    text = (await file.read(200_000)).decode("utf-8", errors="replace")
+    try:
+        if not memory_on:  # memory off: no Cognee calls, so nothing to compare the exam with
+            exam = exam_service.parse_exam(text)
+            return {"exam": {"id": exam["id"], "label": exam["label"], "date": exam["date"]}, "rows": [],
+                    "memory": {"enabled": False, "lookups": 0}, "agent": "checker", "mock": False}
+        lk = memory.Lookups()
+        result = await exam_service.check(text, lk)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="That doesn't look like an exam file. Please upload the exam table.")
+    except Exception:
+        logger.exception("Exam check failed")
+        raise HTTPException(status_code=502, detail="We couldn't check that exam. Please try again.")
+    return {**result, "memory": {"enabled": True, "lookups": lk.count}, "agent": "checker", "mock": False}
 
 
 # Contract routes that aren't real yet are still mocks (registered last so real routes win).
