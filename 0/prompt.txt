@@ -1,0 +1,1 @@
+Run a quality pass now, the same way the loop does.
