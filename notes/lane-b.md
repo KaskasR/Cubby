@@ -14,6 +14,10 @@ Only Lane B writes this file.
 - Snyk: code scan of backend/ = 0 issues. The open-source scan needs `snyk_trust` on the folder, which I did not run without your OK; the earlier 7 critical/high (all transitive via cognee, no fix published) still stand.
 - Reset snapshot: `backend/snapshot.py save|restore` copies .cognee_system and .data_storage to .snapshots/ (gitignored).
 
+- M2 reads (backend/memory.py): every read is a runtime Cognee recall with SearchType.CHUNKS (the stored documents, not paraphrased); code parses the tables and notes and applies the cutoffs. Cognee's graph DB allows one process at a time, so scripts can't touch memory while the backend runs.
+- Reset: POST /reset writes `.reset-requested` and stops the backend; the loop in dev.sh restores `.snapshots/` (made by backend/snapshot.py) and starts it again (~15 s). Works only when started with ./dev.sh.
+- /teachers and /class are real now (roster comes from the recalled tests).
+
 ## Decision moments
 
 ## For lane A
@@ -22,6 +26,7 @@ Only Lane B writes this file.
 
 ## Milestones
 
+- [x] M2 (done 2:30 PM): Evidence: as Ms. Rivera I saved "Leo loves basketball..." in the app (POST /notes 201, saved into teacher_notes); after a backend restart, as Mr. Chen, Leo's page showed it with "Ms. Rivera · 2026-12-15". POST /reset restored the 2 original Leo notes (~15 s). Snyk code scan clean (one Low sha1 finding changed to sha256).
 - [x] M1 (done 2:4x PM): data loaded as student_tests, teacher_notes, skill_map; POST /ask real. Evidence: in the browser the answer names Maya, Leo, Sam (division scores 3/8, 2/8, 4/8) with sources skill_map, student_tests, teacher_notes; same answer after a backend restart.
 
 From PLAN.md section 2. Tick each with its evidence.

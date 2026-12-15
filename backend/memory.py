@@ -93,7 +93,7 @@ def parse_notes(texts: list[str]) -> list[dict]:
         for m in NOTE_RE.finditer(text):
             day, author, grade, who, body = m.groups()
             sid = who.strip().lower()
-            nid = "note-" + hashlib.sha1(f"{day}{author}{who}{body}".encode()).hexdigest()[:8]
+            nid = "note-" + hashlib.sha256(f"{day}{author}{who}{body}".encode()).hexdigest()[:8]
             notes.append({"id": nid, "student_id": sid, "text": body.strip(), "author": author.strip(), "date": day,
                           "source": {"dataset": "teacher_notes", "kind": "note", "label": f"{author.strip()}'s note",
                                      "date": day, "author": author.strip(), "excerpt": body.strip()}})
