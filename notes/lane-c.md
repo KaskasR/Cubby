@@ -2,6 +2,9 @@
 
 Only Lane C writes this file.
 
+## Estimated Snyk score (updated 4:15 PM, a guess: Snyk is 5% of the score and I do not know how the judges count)
+**About 3 out of 5, "mid".** Our own code (Snyk code): 0 issues. Web dependencies: 0 issues. Backend Python dependencies: 16 to 17 known issues, 2 critical (orjson) and 5 high (orjson, httpx, three litellm), all coming in through cognee 1.6.13 with no patch published. Lane B read the advisories: the three high litellm findings only affect LiteLLM's proxy server, which we do not run. What would raise it: new releases from Cognee's dependencies (none yet). What would lower it: the pins for gunicorn and loguru that break a fresh install (see For lane B).
+
 ## Decisions
 
 - Snyk: code scan of whole repo = 0 issues. Open-source (SCA) scan via the MCP = 0 issues, but Lane B's own earlier CLI scan logged 7 critical/high transitive Cognee findings (orjson, litellm, httpx). Treat MCP result as unconfirmed; estimate the score from Lane B's list.
