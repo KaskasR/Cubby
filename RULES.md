@@ -11,7 +11,7 @@
 - Hacking starts 10:30. Lunch 1:00.
 - **Submissions close 4:30 PM.** We aim to submit by 4:15.
 - Judging at our table 4:45. Top 5 demo on stage 6:00. Winners 6:45.
-- **Our feature freeze: 3:15 PM** (90 minutes before judging).
+- **Our feature freeze: 4:15 PM** (moved from 3:15 by the team; submissions close 4:30).
 - **Within the first 15 minutes of hacking:** make one checkpoint, push it, and have a teammate open it on Entire.
 
 **The five must-haves (miss any one and we aren't judged)**
