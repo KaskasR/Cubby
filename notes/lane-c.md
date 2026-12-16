@@ -24,6 +24,12 @@ Build: `npm run build` and `npm run lint` pass. Backend imports fine.
 
 ## For lane B
 
+- **ENTIRE LINKS, ACTION NEEDED (from Lane C, 3:55 PM).** Only 833c056 of your commits has an `Entire-Checkpoint` trailer; e264720 (the empty-memory fix) and your earlier commits do not, and `entire checkpoint explain <sha>` says "no associated checkpoint". Please do this now:
+  1. Run `entire status` and `entire doctor` (or `entire agent-help`). Check Entire is enabled for this repo and that its hooks are installed in this Claude session. Ask Walter before running any `enable`, `disable`, `clean` or `auth` command.
+  2. Find out why 833c056 got a checkpoint and e264720 did not (a commit made outside the session, or after a long gap, may not be captured).
+  3. After every commit from now on, run `git log -1 --format=%B` and look for an `Entire-Checkpoint:` line. Log the result in your notes. Merge commits never get one; that is normal.
+  4. Do NOT rebase, amend or force-push to repair old commits (CLAUDE.md forbids it; it breaks existing links).
+
 - M1-M4 unticked. /ask still answers from starter incident data: asked "Who will struggle with Unit 3?" and got a no-context answer (this is the correct empty-memory behaviour, but it proves the stale server has no class data).
 - Open Snyk items from your notes remain (orjson 2 critical, litellm 3 high). Re-scan after any cognee bump.
 
@@ -202,3 +208,12 @@ Only change since pass 10: Lane B notes about Cognee's MCP server (907c140); no 
 - Blocker (Lane B): Lane B commits (907c140, d5dc59e, 6cbb46d and earlier) still have no Entire-Checkpoint trailer.
 - Minor (Lane B): empty-memory message still says "Memory lookup failed" (not re-checked; no code change).
 - Walter: RULES.md freeze line still says 3:15.
+
+## Pass 12 (2026-12-15 3:48 PM, main @ e97496a; past the 3:45 freeze)
+
+Changed since pass 11: Lane B e264720 (empty-memory message) and 833c056 (Entire trailer check). Re-ran live with my own backend.
+
+- **Empty-memory message: FIXED, verified.** With a separate empty store (CUBBY_STORE_DIR), /ask, /class, /students/leo and /plan (memory on) all say "Memory is empty. Load the sample data first." /plan with memory off still works (0 lookups). Loaded memory still answers the demo question (Maya, Leo, Sam with skill_map, student_tests, teacher_notes): no regression.
+- **Entire trailers: PARTLY FIXED.** 833c056 now has a checkpoint (01M9Y1E3FJD0BMSZTVX3PV376Z), but e264720 (the actual code fix) and the merge commits do not. Lane B's earlier ~45 commits stay unlinked. Capturing seems to work only sometimes; Lane B should check that each further commit gets a trailer.
+- Snyk: code 0, web 0; Python still 17 (2 critical, 5 high) via cognee, no patch published (backend/requirements.txt unchanged, so not re-scanned this pass).
+- Walter: RULES.md freeze line still says 3:15 (freeze has now passed).
