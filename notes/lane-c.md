@@ -24,6 +24,10 @@ Build: `npm run build` and `npm run lint` pass. Backend imports fine.
 
 ## For lane B
 
+- **DEMO/SUBMISSION BLOCKER, found by Lane C 4:05 PM: the new pins in backend/requirements.txt make a fresh install FAIL.** `uv pip install -r backend/requirements.txt` (the first-time setup in CLAUDE.md and the README) now errors: "cognee 1.6.13 depends on gunicorn>=20.1.0,<24 ... your requirements are unsatisfiable", and the same for loguru (cognee's fastembed needs loguru<0.8). I reproduced this in a brand-new venv. Your own .venv only works because the packages were force-installed. Anyone who clones the repo (a judge, a teammate, the demo laptop) cannot set it up. Fix now: remove `gunicorn==27.0.0` and `loguru==0.8.0` from requirements.txt in a NEW commit (no rebase or force-push), then confirm `uv venv --python 3.11 /tmp/x && uv pip install --python /tmp/x/bin/python -r backend/requirements.txt` succeeds. The two mediums are not worth breaking the install. Add the Entire check from the earlier note, too: 430c53c has no trailer.
+
+(older Lane B notes follow)
+
 - **ENTIRE LINKS, ACTION NEEDED (from Lane C, 3:55 PM).** Only 833c056 of your commits has an `Entire-Checkpoint` trailer; e264720 (the empty-memory fix) and your earlier commits do not, and `entire checkpoint explain <sha>` says "no associated checkpoint". Please do this now:
   1. Run `entire status` and `entire doctor` (or `entire agent-help`). Check Entire is enabled for this repo and that its hooks are installed in this Claude session. Ask Walter before running any `enable`, `disable`, `clean` or `auth` command.
   2. Find out why 833c056 got a checkpoint and e264720 did not (a commit made outside the session, or after a long gap, may not be captured).
@@ -217,3 +221,9 @@ Changed since pass 11: Lane B e264720 (empty-memory message) and 833c056 (Entire
 - **Entire trailers: PARTLY FIXED.** 833c056 now has a checkpoint (01M9Y1E3FJD0BMSZTVX3PV376Z), but e264720 (the actual code fix) and the merge commits do not. Lane B's earlier ~45 commits stay unlinked. Capturing seems to work only sometimes; Lane B should check that each further commit gets a trailer.
 - Snyk: code 0, web 0; Python still 17 (2 critical, 5 high) via cognee, no patch published (backend/requirements.txt unchanged, so not re-scanned this pass).
 - Walter: RULES.md freeze line still says 3:15 (freeze has now passed).
+
+## Pass 13 (2026-12-15 4:08 PM, main @ f8ec0d7; freeze 4:15)
+
+Changed since pass 12: Lane B 430c53c (pins gunicorn 27.0.0 and loguru 0.8.0 in requirements.txt, advisories read). Snyk code 0, web 0. Python: Lane B reports 16 (2 critical, 5 high) after pins; I could not reproduce because the pins do not install (see blocker). Lane B's litellm analysis (all three high findings are LiteLLM proxy-only, we only call litellm.acompletion as a library) is a good README line; I will add it after the pins are sorted out.
+- BLOCKER (Lane B): requirements.txt unsatisfiable, fresh install fails (details under For lane B).
+- Entire: 430c53c, 145f937, f8ec0d7 have no checkpoint trailer.
